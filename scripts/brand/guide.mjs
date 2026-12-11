@@ -68,7 +68,7 @@ const level = (r) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA grande" : 
 let n = 0;
 const page = (body, { cls = "", foot = true } = {}) => {
   n += 1;
-  return `<section class="page ${cls}">${body}${foot ? `<footer><span>COSTANORAMA · Linee guida del marchio · v1.1</span><span>${String(n).padStart(2, "0")}</span></footer>` : ""}</section>`;
+  return `<section class="page ${cls}">${body}${foot ? `<footer><span>COSTANORAMA · Linee guida del marchio · v1.2</span><span>${String(n).padStart(2, "0")}</span></footer>` : ""}</section>`;
 };
 const head = (eyebrow, title) => `<p class="eyebrow">${eyebrow}</p><h2>${title}</h2>`;
 
@@ -78,7 +78,7 @@ const cover = page(
       <img src="${kit("01-logo/svg/logo-verticale-colori.svg")}" class="cover-logo" alt="">
     </div>
     <div class="cover-right">
-      <p class="eyebrow">Brand book · v1.1 · Dicembre 2026</p>
+      <p class="eyebrow">Brand book · v1.2 · Dicembre 2026</p>
       <h1>Linee guida<br><em>del marchio.</em></h1>
       <p class="lead">Nome, simbolo, colori, tipografia e regole d'uso del marchio COSTANORAMA, agriturismo &amp; residenze a Costallaia, Toscana.</p>
       <p class="small">Progettato da CORE829 SRL per il cliente.</p>
@@ -110,19 +110,19 @@ const name = page(
 );
 
 const symbol = page(
-  `${head("02 · Il simbolo", "L'arco del casale<br><em>che incornicia le colline.</em>")}
+  `${head("02 · Il simbolo", "Due iniziali,<br><em>un paesaggio.</em>")}
   <div class="split">
     <div class="symbol-big"><img src="${kit("02-simbolo/svg/simbolo-colori.svg")}" alt=""></div>
     <ol class="anatomy">
-      <li><strong>L'arco</strong> — la porta del casale toscano: accoglienza, ospitalità, una finestra sul paesaggio.</li>
-      <li><strong>Le colline</strong> — tre piani di profondità in gradazione RAL 5024: le colline di Costallaia.</li>
-      <li><strong>Il cielo ciano pastello</strong> — l'azzurro pastellato del marchio, luce limpida del mattino.</li>
-      <li><strong>Il sole</strong> — la luce toscana, il tempo scandito dalla giornata.</li>
-      <li><strong>Due cipressi</strong> — le due anime dell'offerta: agriturismo e residenze.</li>
+      <li><strong>C + N</strong> — la C di COSTA e la N di NORAMA: la giuntura esatta in cui Costallaia e panorama diventano una parola sola.</li>
+      <li><strong>La C</strong> — ampia e calligrafica, abbraccia come la costa della collina e come chi accoglie: è la casa.</li>
+      <li><strong>La N</strong> — le sue aste tracciano due colline e la valle tra loro: il panorama, in RAL 5024 Profondo (ciano sui fondi scuri).</li>
+      <li><strong>Il sole Miele</strong> — tramonta nella valle della N: la luce toscana, l'ora dorata in cui si arriva a casa.</li>
+      <li><strong>Il disegno</strong> — Fraunces corsivo a contrasto alto, ridisegnato in tracciati: un gesto di penna, non un'icona.</li>
     </ol>
     <div class="symbol-small">
-      <img src="${kit("02-simbolo/svg/simbolo-colori-semplificato.svg")}" alt="">
-      <p><strong>Versione semplificata</strong><br>Per dimensioni pari o inferiori a 32 px (favicon, icone piccole): i cipressi vengono rimossi e il sole ingrandito per restare leggibile.</p>
+      <img src="${kit("02-simbolo/svg/simbolo-colori-piccole-misure.svg")}" alt="">
+      <p><strong>Taglio piccole misure</strong><br>Sotto i 48 px (favicon, icone, barre di navigazione) si usa il disegno a peso maggiore: i filetti sottili restano visibili e il monogramma non si spezza.</p>
     </div>
   </div>`
 );
@@ -151,16 +151,16 @@ const clear = page(
         <img src="${kit("01-logo/svg/logo-orizzontale-colori.svg")}" alt="">
         <i class="x t">x</i><i class="x b">x</i><i class="x l">x</i><i class="x r">x</i>
       </div>
-      <p class="caption"><strong>x</strong> = metà della larghezza dell'arco del simbolo. Attorno al logo nessun altro elemento entro <strong>1x</strong> su ogni lato.</p>
+      <p class="caption"><strong>x</strong> = altezza della lettera N del monogramma. Attorno al logo nessun altro elemento entro <strong>1x</strong> su ogni lato.</p>
     </div>
     <table class="data">
       <thead><tr><th>Versione</th><th>Digitale (min.)</th><th>Stampa (min.)</th></tr></thead>
       <tbody>
-        <tr><td>Logo orizzontale</td><td>140 px di larghezza</td><td>35 mm</td></tr>
-        <tr><td>Logo verticale</td><td>96 px di larghezza</td><td>24 mm</td></tr>
-        <tr><td>Simbolo · completo</td><td>40 px di altezza</td><td>10 mm</td></tr>
-        <tr><td>Simbolo · semplificato</td><td>16 px di altezza</td><td>5 mm</td></tr>
-        <tr><td>Solo logotipo</td><td>120 px di larghezza</td><td>30 mm</td></tr>
+        <tr><td>Logo orizzontale</td><td>180 px di larghezza</td><td>40 mm</td></tr>
+        <tr><td>Logo verticale</td><td>120 px di larghezza</td><td>28 mm</td></tr>
+        <tr><td>Monogramma · completo</td><td>48 px di altezza</td><td>12 mm</td></tr>
+        <tr><td>Monogramma · piccole misure</td><td>16 px di altezza</td><td>5 mm</td></tr>
+        <tr><td>Solo logotipo</td><td>140 px di larghezza</td><td>32 mm</td></tr>
       </tbody>
     </table>
   </div>`
@@ -201,7 +201,7 @@ const type = page(
     <div>
       <p class="type-name">Fraunces</p>
       <p class="type-sample serif">Aa Bb Cc<br><em>A perdita d'occhio.</em></p>
-      <p>Titoli, logotipo, citazioni. Serif "morbido" (asse SOFT al massimo): curve piene e calde, da insegna di bottega. Pesi 300–600 con taglio ottico automatico, Regular e Italic. Interlinea stretta (0.95–1.05), tracking leggermente negativo. Il corsivo marca la parola emotiva della frase.</p>
+      <p>Titoli e citazioni: serif "morbido" (asse SOFT al massimo), curve piene e calde. Pesi 300–600 con taglio ottico automatico, Regular e Italic; interlinea stretta, il corsivo marca la parola emotiva. Il marchio usa tagli dedicati dello stesso carattere: <strong>Wordmark</strong> (tondo 300, SOFT 0, spaziatura 0.16 em) per il logotipo e <strong>Monogram</strong> (corsivo 420, SOFT 0) per le iniziali, entrambi già convertiti in tracciati.</p>
     </div>
     <div>
       <p class="type-name">Manrope</p>
@@ -275,8 +275,8 @@ const apps = page(
 const content = page(
   `${head("12 · Contenuto del kit", "Tutto pronto<br><em>per l'uso.</em>")}
   <div class="cols3 tree">
-    <div><h3>01-logo</h3><p>Orizzontale, verticale e logotipo: colori, negativo, mono inchiostro, mono bianco, mono RAL 5024. SVG + PNG 512/1024/2048 px con trasparenza.</p></div>
-    <div><h3>02-simbolo</h3><p>Simbolo completo e semplificato, colori e monocromatico. SVG + PNG 512/1024/2048 px.</p></div>
+    <div><h3>01-logo</h3><p>Orizzontale, verticale e logotipo: colori, negativo, mono inchiostro, mono bianco, mono RAL 5024, logotipo travertino. SVG + PNG 512/1024/2048 px con trasparenza.</p></div>
+    <div><h3>02-simbolo</h3><p>Monogramma C + N: colori, negativo, taglio piccole misure e monocromatico. SVG + PNG 512/1024/2048 px.</p></div>
     <div><h3>03-icone-dispositivi</h3><p>Favicon, iOS, Android (anche maskable), macOS, Windows, manifest e snippet HTML.</p></div>
     <div><h3>04-social</h3><p>Open Graph giorno/notte, story, banner LinkedIn e Facebook, firma email.</p></div>
     <div><h3>fonts</h3><p>Fraunces e Manrope (TTF) con licenze OFL.</p></div>
@@ -284,7 +284,7 @@ const content = page(
   </div>
   <div class="sign">
     <img src="${kit("02-simbolo/svg/simbolo-colori.svg")}" alt="">
-    <p><strong>CORE829 SRL</strong><br>Sviluppo software, marketing e servizi digitali<br>Documento v1.1 · Dicembre 2026</p>
+    <p><strong>CORE829 SRL</strong><br>Sviluppo software, marketing e servizi digitali<br>Documento v1.2 · Dicembre 2026</p>
   </div>`
 );
 

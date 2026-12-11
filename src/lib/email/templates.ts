@@ -22,7 +22,7 @@ function layout(title: string, preheader: string, body: string): string {
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid ${C.pietra}">
 <tr><td style="padding:28px 32px 20px;border-bottom:1px solid ${C.pietra}">
-<img src="${logo}" width="200" height="51" alt="${e(site.name)}" style="display:block;border:0;height:auto">
+<img src="${logo}" width="240" height="44" alt="${e(site.name)}" style="display:block;border:0;height:auto">
 </td></tr>
 <tr><td style="padding:32px">${body}</td></tr>
 <tr><td style="padding:22px 32px;background:${C.ink};color:${C.azzurro};font-size:12px;line-height:1.6">

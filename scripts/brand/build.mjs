@@ -29,17 +29,18 @@ fs.rmSync(KIT, { recursive: true, force: true });
 const PAD = 0;
 const logos = {
   // nome file: [generatore, opzioni, sfondo di anteprima]
-  "logo-orizzontale-colori": [G.logoHorizontal, { textColor: C.ink, accent: C.ral5024 }],
-  "logo-orizzontale-colori-negativo": [G.logoHorizontal, { textColor: "#FFFFFF", accent: C.azzurro }],
+  "logo-orizzontale-colori": [G.logoHorizontal, { textColor: C.ink, accent: C.ral5024Deep }],
+  "logo-orizzontale-colori-negativo": [G.logoHorizontal, { textColor: C.calce, accent: C.azzurro, night: true }],
   "logo-orizzontale-mono-inchiostro": [G.logoHorizontal, { variant: "mono", textColor: C.ink, accent: C.ink }],
   "logo-orizzontale-mono-bianco": [G.logoHorizontal, { variant: "mono", textColor: "#FFFFFF", accent: "#FFFFFF" }],
   "logo-orizzontale-mono-ral5024": [G.logoHorizontal, { variant: "mono", textColor: C.ral5024, accent: C.ral5024 }],
-  "logo-verticale-colori": [G.logoStacked, { textColor: C.ink, accent: C.ral5024 }],
-  "logo-verticale-colori-negativo": [G.logoStacked, { textColor: "#FFFFFF", accent: C.azzurro }],
+  "logo-verticale-colori": [G.logoStacked, { textColor: C.ink, accent: C.ral5024Deep }],
+  "logo-verticale-colori-negativo": [G.logoStacked, { textColor: C.calce, accent: C.azzurro, night: true }],
   "logo-verticale-mono-inchiostro": [G.logoStacked, { variant: "mono", textColor: C.ink, accent: C.ink }],
   "logo-verticale-mono-bianco": [G.logoStacked, { variant: "mono", textColor: "#FFFFFF", accent: "#FFFFFF" }],
-  "wordmark-inchiostro": [G.logoWordmark, { textColor: C.ink, accent: C.ral5024 }],
+  "wordmark-inchiostro": [G.logoWordmark, { textColor: C.ink, accent: C.ral5024Deep }],
   "wordmark-bianco": [G.logoWordmark, { textColor: "#FFFFFF", accent: C.azzurro }],
+  "wordmark-travertino": [G.logoWordmark, { textColor: C.calce, accent: C.azzurro }],
 };
 
 const svgFiles = {};
@@ -50,7 +51,8 @@ for (const [name, [fn, opts]] of Object.entries(logos)) {
 }
 const symbols = {
   "simbolo-colori": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolColor()),
-  "simbolo-colori-semplificato": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolColor({ simple: true })),
+  "simbolo-colori-negativo": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolColor({ night: true })),
+  "simbolo-colori-piccole-misure": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolColor({ simple: true })),
   "simbolo-mono-inchiostro": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolMono({ color: C.ink })),
   "simbolo-mono-bianco": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolMono({ color: "#FFFFFF" })),
   "simbolo-mono-ral5024": G.svgDoc(G.SYMBOL_W, G.SYMBOL_H, G.symbolMono({ color: C.ral5024 })),
@@ -125,8 +127,8 @@ for (const [file, size, o] of iconJobs) {
 }
 // Tile Windows larga 310×150
 {
-  const w = 310, h = 150, s = 1.15;
-  const svg = G.svgDoc(w, h, `<rect width="${w}" height="${h}" fill="${C.ink}"/>` + G.symbolColor({ x: (w - G.SYMBOL_W * s) / 2, y: (h - G.SYMBOL_H * s) / 2, scale: s }));
+  const w = 310, h = 150, s = 96 / G.SYMBOL_H;
+  const svg = G.svgDoc(w, h, `<rect width="${w}" height="${h}" fill="${C.ink}"/>` + G.symbolColor({ x: (w - G.SYMBOL_W * s) / 2, y: (h - G.SYMBOL_H * s) / 2, scale: s, night: true }));
   await renderSvg(svg, w, h, path.join(ICONS, "mstile-310x150.png"));
 }
 // favicon.ico multi-risoluzione (16/32/48)
@@ -192,6 +194,7 @@ write(
 const fontUrl = (f) => "data:font/ttf;base64," + fs.readFileSync(path.join(root, "brand/fonts", f)).toString("base64");
 const fontFace = `
 @font-face{font-family:"Fraunces";src:url("${fontUrl("Fraunces-Regular.ttf")}")}
+@font-face{font-family:"Fraunces";font-weight:300;src:url("${fontUrl("Fraunces-Light.ttf")}")}
 @font-face{font-family:"Fraunces";font-style:italic;src:url("${fontUrl("Fraunces-RegularItalic.ttf")}")}
 @font-face{font-family:"Manrope";font-weight:500;src:url("${fontUrl("Manrope-500.ttf")}")}
 @font-face{font-family:"Manrope";font-weight:600;src:url("${fontUrl("Manrope-600.ttf")}")}`;
@@ -232,11 +235,11 @@ html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:Manrop
 
 // Open Graph 1200×630 (Facebook, LinkedIn, WhatsApp, iMessage, Slack…)
 await renderHtml(
-  socialHtml(1200, 630, `<div style="margin-top:-150px">${sized(logoPos, 330)}</div><div class="tag">A perdita d’occhio.</div>`, { horizon: 0.74, sun: [0.86, 0.22] }),
+  socialHtml(1200, 630, `<div style="margin-top:-150px">${sized(logoPos, 440)}</div><div class="tag">A perdita d’occhio.</div>`, { horizon: 0.74, sun: [0.86, 0.22] }),
   1200, 630, path.join(SOCIAL, "open-graph-1200x630.png")
 );
 await renderHtml(
-  socialHtml(1200, 630, `<div style="margin-top:-150px">${sized(logoNeg, 330)}</div><div class="tag">A perdita d’occhio.</div>`, { night: true, horizon: 0.74, sun: [0.86, 0.22] }),
+  socialHtml(1200, 630, `<div style="margin-top:-150px">${sized(logoNeg, 440)}</div><div class="tag">A perdita d’occhio.</div>`, { night: true, horizon: 0.74, sun: [0.86, 0.22] }),
   1200, 630, path.join(SOCIAL, "open-graph-notte-1200x630.png")
 );
 // Profilo (Instagram, Facebook, WhatsApp Business, Google Business) — safe-area circolare
@@ -244,8 +247,8 @@ for (const [name, bg, sym] of [
   ["profilo-1080-inchiostro.png", C.ink, "color"],
   ["profilo-1080-calce.png", C.calce, "color"],
 ]) {
-  const s = 1080, k = 6.2;
-  const svg = G.svgDoc(s, s, `<rect width="${s}" height="${s}" fill="${bg}"/>` + G.symbolColor({ x: (s - G.SYMBOL_W * k) / 2, y: (s - G.SYMBOL_H * k) / 2, scale: k }));
+  const s = 1080, k = (s * 0.5) / Math.max(G.SYMBOL_W, G.SYMBOL_H);
+  const svg = G.svgDoc(s, s, `<rect width="${s}" height="${s}" fill="${bg}"/>` + G.symbolColor({ x: (s - G.SYMBOL_W * k) / 2, y: (s - G.SYMBOL_H * k) / 2, scale: k, night: bg === C.ink }));
   await renderSvg(svg, s, s, path.join(SOCIAL, name));
   void sym;
 }
@@ -253,7 +256,7 @@ for (const [name, bg, sym] of [
 await renderHtml(socialHtml(1640, 624, `<div style="margin-top:-110px">${sized(logoHPos, 560)}</div>`, { horizon: 0.7, sun: [0.86, 0.24] }), 1640, 624, path.join(SOCIAL, "facebook-cover-1640x624.png"));
 await renderHtml(socialHtml(1584, 396, `<div style="margin-top:-70px">${sized(logoHPos, 420)}</div>`, { horizon: 0.72, sun: [0.86, 0.26] }), 1584, 396, path.join(SOCIAL, "linkedin-banner-1584x396.png"));
 await renderHtml(socialHtml(1500, 500, `<div style="margin-top:-80px">${sized(logoHPos, 460)}</div>`, { horizon: 0.72, sun: [0.86, 0.24] }), 1500, 500, path.join(SOCIAL, "x-twitter-header-1500x500.png"));
-await renderHtml(socialHtml(1080, 1920, `<div style="margin-top:-300px">${sized(logoPos, 560)}</div><div class="tag" style="font-size:84px">A perdita d’occhio.</div><div class="kicker" style="font-size:26px">Agriturismo &amp; Residenze</div>`, { horizon: 0.72, sun: [0.8, 0.1] }), 1080, 1920, path.join(SOCIAL, "instagram-story-1080x1920.png"));
+await renderHtml(socialHtml(1080, 1920, `<div style="margin-top:-300px">${sized(logoPos, 720)}</div><div class="tag" style="font-size:84px">A perdita d’occhio.</div><div class="kicker" style="font-size:26px">Agriturismo &amp; Residenze</div>`, { horizon: 0.72, sun: [0.8, 0.1] }), 1080, 1920, path.join(SOCIAL, "instagram-story-1080x1920.png"));
 // Firma email 600×160 (retina 2×)
 {
   const html = `<!doctype html><html><head><style>${fontFace}html,body{margin:0;background:#fff;font-family:Manrope}
@@ -261,7 +264,7 @@ await renderHtml(socialHtml(1080, 1920, `<div style="margin-top:-300px">${sized(
   .r{border-left:2px solid ${C.pietra};padding-left:28px;color:${C.ink};font-size:26px;line-height:1.5}
   .r b{font-family:"Fraunces";font-weight:400;font-size:40px;display:block}
   .r span{color:${C.ral5024Deep};letter-spacing:.2em;text-transform:uppercase;font-size:18px;font-weight:600}</style></head>
-  <body><div class="w">${sized(svgFiles["logo-verticale-colori"].svg, 220)}<div class="r"><b>Nome Cognome</b><span>Ospitalità · Costanorama</span><br>+39 000 000 0000 · info@costanorama.it</div></div></body></html>`;
+  <body><div class="w">${sized(svgFiles["logo-verticale-colori"].svg, 270)}<div class="r"><b>Nome Cognome</b><span>Ospitalità · Costanorama</span><br>+39 000 000 0000 · info@costanorama.it</div></div></body></html>`;
   await renderHtml(html, 1200, 320, path.join(SOCIAL, "firma-email-600x160@2x.png"));
 }
 
@@ -293,6 +296,31 @@ fs.copyFileSync(path.join(SOCIAL, "open-graph-1200x630.png"), path.join(root, "s
 fs.copyFileSync(path.join(SOCIAL, "open-graph-1200x630.png"), path.join(root, "src/app/twitter-image.png"));
 for (const n of ["simbolo-colori", "simbolo-mono-inchiostro", "logo-orizzontale-colori", "logo-orizzontale-colori-negativo"]) {
   fs.copyFileSync(path.join(KIT, svgFiles[n].dir, "svg", `${n}.svg`), pub(`brand/${n}.svg`));
+}
+// Logo per le email transazionali (200 px di larghezza, reso a 2×).
+{
+  const f = svgFiles["logo-orizzontale-colori"];
+  const W = 480, H = Math.round((W * f.h) / f.w / 2) * 2;
+  await renderSvg(f.svg, W, H, pub("brand/email-logo.png"), { background: "#FFFFFF" });
+  console.log(`email-logo.png: ${W / 2}×${H / 2} (CSS px)`);
+}
+// Geometria del marchio per i componenti React (una sola fonte di verità).
+{
+  const r2 = (d) => d.replace(/(\d+\.\d\d)\d+/g, "$1");
+  const wm = G.wordmark({ capHeight: 40, descriptor: false });
+  const d = r2(wm.svg.match(/d="([^"]+)"/)[1]);
+  const M = (m) => `{ w: ${m.w}, h: ${m.h}, c: "${r2(m.c)}", n: "${r2(m.n)}", sun: ${JSON.stringify(m.sun)} }`;
+  write(
+    path.join(root, "src/components/brand/marks.generated.ts"),
+    `// File generato da scripts/brand/build.mjs (npm run brand): non modificare a mano.
+/** Monogramma C + N: riquadro nativo ${G.SYMBOL_W} × ${G.SYMBOL_H}. */
+export const MONOGRAM = ${M(G.MONOGRAM)} as const;
+/** Taglio pesante per le piccole misure (≤ 48 px). */
+export const MONOGRAM_SMALL = ${M(G.MONOGRAM_SMALL)} as const;
+/** COSTANORAMA in tracciati (Fraunces Wordmark, tracking ${G.WORDMARK_TRACKING} em, maiuscole alte 40). */
+export const WORDMARK = { w: ${G.round(wm.width)}, h: 40, d: "${d}" } as const;
+`
+  );
 }
 // Il kit scaricabile dal backoffice viene generato in un secondo momento (zip).
 

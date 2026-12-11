@@ -1,7 +1,7 @@
 import { AdminNav } from "@/components/admin/AdminNav";
 import { NotificationBell } from "@/components/admin/NotificationBell";
 import { LogoutButton } from "@/components/admin/LogoutButton";
-import { BrandSymbol } from "@/components/brand/Logo";
+import { BrandSymbol, Wordmark } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { requireAdmin } from "@/lib/auth/session";
 import { isDemo } from "@/lib/env";
@@ -14,9 +14,10 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
       <aside className="sticky top-0 z-30 border-b border-line bg-bg lg:h-dvh lg:border-r lg:border-b-0">
         <div className="flex h-16 items-center justify-between gap-3 px-5 lg:h-20">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <BrandSymbol className="h-8 w-auto" />
-            <span className="leading-none">
-              <span className="block font-display text-xl tracking-[0.05em]">COSTANORAMA</span>
+            <BrandSymbol small className="h-9 w-auto" />
+            <span className="flex flex-col gap-1.5 leading-none">
+              <Wordmark className="h-[0.8rem] w-auto" />
+              <span className="sr-only">Costanorama</span>
               <span className="block text-[0.6rem] font-semibold tracking-[0.24em] text-fg-subtle uppercase">Backoffice</span>
             </span>
           </Link>

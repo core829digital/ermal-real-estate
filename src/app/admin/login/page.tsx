@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { BrandSymbol } from "@/components/brand/Logo";
+import { BrandSymbol, Wordmark } from "@/components/brand/Logo";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { getAdmin } from "@/lib/auth/session";
 import { env } from "@/lib/env";
@@ -20,7 +20,11 @@ export default async function LoginPage() {
           <path d="M0 840C260 790 540 850 800 820V1000H0Z" fill="#6093AC" />
         </svg>
         <div className="relative flex h-full flex-col justify-between p-14 text-[#EAF1F4]">
-          <p className="font-display text-3xl tracking-[0.05em]">COSTANORAMA</p>
+          <p className="flex items-center gap-3.5">
+            <BrandSymbol variant="night" className="h-12 w-auto" />
+            <Wordmark className="h-[1.15rem] w-auto" />
+            <span className="sr-only">Costanorama</span>
+          </p>
           <div>
             <p className="eyebrow !text-azzurro">Backoffice</p>
             <p className="display mt-4 max-w-md text-5xl">Prenotazioni, residenze e notifiche in un solo posto.</p>

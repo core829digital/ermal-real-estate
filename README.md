@@ -123,11 +123,13 @@ scripts/brand/       generatore del kit di marca
 | Cotto | `#A4482A` | accento caldo: corsivi dei titoli, dettagli (AA su Travertino) |
 | Miele | `#E8B46A` | luce dorata: accenti su fondi scuri, bagliori |
 
-Tipografia: **Fraunces** (titoli e logotipo, asse SOFT al massimo) + **Manrope** (testi e interfaccia), entrambi con licenza SIL OFL.
+Tipografia: **Fraunces** (titoli, asse SOFT al massimo) + **Manrope** (testi e interfaccia), entrambi con licenza SIL OFL. Il marchio usa due tagli dedicati di Fraunces generati dal carattere variabile: *Wordmark* (tondo 300, SOFT 0) e *Monogram* (corsivo 420, SOFT 0).
+
+Marchio: monogramma calligrafico **C + N** (la C di COSTA e la N di NORAMA, la giuntura del nome). Le aste della N disegnano due colline e nella loro valle tramonta un sole Miele. Geometria unica in `scripts/brand/geometry.mjs`; il sito la riceve da `src/components/brand/marks.generated.ts`, scritto da `npm run brand`.
 
 ### Direzione creativa: "La soglia"
 
-Il simbolo del marchio è un arco che incornicia le colline: il sito è costruito attorno a questa forma. L'hero è una porta ad arco in un muro di calce che si apre sul paesaggio mentre si scorre (foto viva in WebGL con viraggio dall'ora dorata all'ora blu), ogni pagina si apre con una "soglia", le foto stanno in finestre ad arco e la home si chiude con "La porta è aperta". La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
+Il sito è costruito attorno al tema della soglia: l'hero è una porta ad arco in un muro di calce che si apre sul paesaggio mentre si scorre (foto viva in WebGL con viraggio dall'ora dorata all'ora blu), ogni pagina si apre con una "soglia", le foto stanno in finestre ad arco e la home si chiude con "La porta è aperta". La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
 
 I valori RAL in HEX sono approssimazioni per schermo (il RAL è uno standard di vernici): per stampa e insegne usare il riferimento RAL originale.
 

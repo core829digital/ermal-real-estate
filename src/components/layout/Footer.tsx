@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandSymbol } from "@/components/brand/Logo";
+import { BrandSymbol, Wordmark } from "@/components/brand/Logo";
 import { CookiePrefsLink } from "@/components/layout/CookiePrefsLink";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { site } from "@/lib/site";
@@ -67,11 +67,9 @@ export function Footer() {
 
         {/* Wordmark monumentale */}
         <div className="@container mt-24 border-t border-white/10 pt-10" aria-hidden>
-          <div className="flex items-end gap-[2.2cqw]">
-            <BrandSymbol variant="night" className="h-[12cqw] w-auto shrink-0" />
-            <span data-footer-wordmark className="font-display text-[11.4cqw] leading-[0.74] tracking-[0.04em] whitespace-nowrap text-[#f1e9dc]/95">
-              COSTANORAMA
-            </span>
+          <div className="flex items-center gap-[3cqw]">
+            <BrandSymbol variant="night" className="h-[13cqw] w-auto shrink-0" />
+            <Wordmark className="h-auto min-w-0 flex-1 text-[#f1e9dc]/95" />
           </div>
         </div>
 

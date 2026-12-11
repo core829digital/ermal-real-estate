@@ -1,7 +1,9 @@
 // Costanorama (Costallaia + Panorama) — geometria del marchio.
-// Il simbolo è disegnato in un riquadro nativo 76 × 96 (unità SVG):
-// l'arco del casale (agriturismo) che incornicia il panorama delle colline.
-// Tutte le coordinate sono intenzionali e documentate nel brand book.
+// Simbolo: monogramma calligrafico C + N, il punto esatto in cui i due nomi
+// si fondono (COSTA|NORAMA). La C, ampia, abbraccia come la costa; le aste
+// della N tracciano il profilo di due colline e nella loro valle tramonta un
+// piccolo sole Miele. Lettere da Fraunces corsivo (taglio "Monogram", SOFT 0,
+// WONK 1), convertite in tracciati: i file finali non dipendono dai font.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -11,57 +13,6 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.
 export const tokens = JSON.parse(fs.readFileSync(path.join(root, "brand/tokens.json"), "utf8"));
 const C = Object.fromEntries(Object.entries(tokens.colors).map(([k, v]) => [k, v.hex]));
 export { C as COLORS };
-
-export const SYMBOL_W = 76;
-export const SYMBOL_H = 96;
-
-const ARCH = "M0 96V38A38 38 0 0 1 76 38V96Z";
-const HILL_BACK = "M0 66C18 52 38 50 76 60V96H0Z";
-const HILL_MID = "M0 76C22 62 48 68 76 72V96H0Z";
-const HILL_FRONT = "M0 88C28 76 54 84 76 80V96H0Z";
-const CYPRESS_A = "M22 42C24.7 50 25.8 62 24.3 74H19.7C18.2 62 19.3 50 22 42Z";
-const CYPRESS_B = "M31 53C32.9 59 33.6 66 32.6 74H29.4C28.4 66 29.1 59 31 53Z";
-
-let uid = 0;
-const nextId = (p) => `${p}${++uid}`;
-
-/** Simbolo a colori (cielo azzurro, colline in gradazione RAL 5024). */
-export function symbolColor({ x = 0, y = 0, scale = 1, simple = false } = {}) {
-  const clip = nextId("cp-arch-");
-  return `<g transform="translate(${x} ${y}) scale(${scale})">
-  <defs><clipPath id="${clip}"><path d="${ARCH}"/></clipPath></defs>
-  <g clip-path="url(#${clip})">
-    <rect width="76" height="96" fill="${C.azzurro}"/>
-    <circle cx="52" cy="32" r="${simple ? 9 : 8}" fill="#FFFFFF"/>
-    <path d="${HILL_BACK}" fill="${C.hillMid}"/>
-    ${simple ? "" : `<path d="${CYPRESS_A}" fill="${C.cypress}"/><path d="${CYPRESS_B}" fill="${C.cypress}"/>`}
-    <path d="${HILL_MID}" fill="${C.ral5024}"/>
-    <path d="${HILL_FRONT}" fill="${C.hillDeep}"/>
-  </g>
-</g>`;
-}
-
-/** Simbolo monocromatico (una sola tinta, per stampa, timbri, incisioni). */
-const MONO_FRONT = "M0 80C26 68 52 76 76 72V96H0Z";
-const MONO_CYPRESS_A = "M22 42C24.7 50 25.8 62 24.6 78H19.4C18.2 62 19.3 50 22 42Z";
-const MONO_CYPRESS_B = "M31 53C32.9 59 33.6 66 32.8 76H29.2C28.4 66 29.1 59 31 53Z";
-export function symbolMono({ x = 0, y = 0, scale = 1, color = C.ink } = {}) {
-  const clip = nextId("cp-mono-");
-  const sw = 5;
-  return `<g transform="translate(${x} ${y}) scale(${scale})">
-  <defs><clipPath id="${clip}"><path d="${ARCH}"/></clipPath></defs>
-  <path d="M${sw / 2} 96V38A${38 - sw / 2} ${38 - sw / 2} 0 0 1 ${76 - sw / 2} 38V96" fill="none" stroke="${color}" stroke-width="${sw}"/>
-  <g clip-path="url(#${clip})">
-    <path d="M0 63C18 50 38 48 76 57" fill="none" stroke="${color}" stroke-width="4"/>
-    <g fill="${color}">
-      <circle cx="52" cy="30" r="7"/>
-      <path d="${MONO_CYPRESS_A}"/>
-      <path d="${MONO_CYPRESS_B}"/>
-      <path d="${MONO_FRONT}"/>
-    </g>
-  </g>
-</g>`;
-}
 
 // ---------------------------------------------------------------------------
 // Tipografia → tracciati vettoriali (niente dipendenza dai font nei file finali)
@@ -75,6 +26,26 @@ function font(file) {
   return fontCache.get(file);
 }
 
+/**
+ * Serializza un tracciato opentype.js. Non si usa Path.toPathData(): in alcuni
+ * casi concatena due numeri senza separatore ("29.16" + "0" → "29.160").
+ */
+export const round = (n) => Math.round(n * 100) / 100;
+const num = (v) => String(Math.round(v * 1000) / 1000);
+function serialize(p) {
+  return p.commands
+    .map((c) =>
+      c.type === "M" || c.type === "L"
+        ? `${c.type}${num(c.x)} ${num(c.y)}`
+        : c.type === "Q"
+          ? `Q${num(c.x1)} ${num(c.y1)} ${num(c.x)} ${num(c.y)}`
+          : c.type === "C"
+            ? `C${num(c.x1)} ${num(c.y1)} ${num(c.x2)} ${num(c.y2)} ${num(c.x)} ${num(c.y)}`
+            : "Z"
+    )
+    .join("");
+}
+
 /** Restituisce { d, width, capHeight } del testo con tracking in em. */
 export function textPath(text, { file, size, tracking = 0, x = 0, y = 0 }) {
   const f = font(file);
@@ -83,10 +54,10 @@ export function textPath(text, { file, size, tracking = 0, x = 0, y = 0 }) {
   let cursor = x;
   const parts = [];
   glyphs.forEach((g, i) => {
-    parts.push(g.getPath(cursor, y, size).toPathData(3));
+    parts.push(serialize(g.getPath(cursor, y, size)));
     cursor += g.advanceWidth * scale;
     if (i < glyphs.length - 1) {
-      cursor += f.getKerningValue(g, glyphs[i + 1]) * scale;
+      cursor += (f.getKerningValue(g, glyphs[i + 1]) || 0) * scale;
       cursor += tracking * size;
     }
   });
@@ -103,8 +74,90 @@ export function trackingFor(text, file, size, targetWidth) {
   return (targetWidth - base) / (size * (text.length - 1));
 }
 
-export const FONT_DISPLAY = "Fraunces-Regular.ttf";
-export const FONT_TEXT = "Manrope-600.ttf";
+// ---------------------------------------------------------------------------
+// Monogramma C + N
+// ---------------------------------------------------------------------------
+export const FONT_MONOGRAM = "Fraunces-Monogram.ttf"; // corsivo wght 420, opsz 144
+export const FONT_MONOGRAM_SMALL = "Fraunces-Monogram-Small.ttf"; // wght 600, opsz 72: ≤ 48 px
+
+/** Lettera con altezza delle maiuscole `cap`; angolo basso-sinistro del box in (x, base). */
+function glyphAt(file, ch, cap, x, base) {
+  const f = font(file);
+  const size = cap / (f.tables.os2.sCapHeight / f.unitsPerEm);
+  const g = f.charToGlyph(ch);
+  const bb = g.getPath(0, 0, size).getBoundingBox();
+  const p = g.getPath(x - bb.x1, base, size);
+  return { d: serialize(p), bb: p.getBoundingBox() };
+}
+
+/**
+ * Costruzione (unità di lavoro): C alta 150 con il box a x 22 e base 178;
+ * N alta 104 a x 62 e base 166, così la coda della C raggiunge il piede della
+ * N; sole r 6 al 56% della N, 13 sotto la sua sommità: nella valle tra le aste.
+ * Il risultato è riportato all'origine con un margine ottico di 2 unità.
+ */
+function buildMonogram(file) {
+  const c = glyphAt(file, "C", 150, 22, 178);
+  const n = glyphAt(file, "N", 104, 62, 166);
+  const sun = { cx: n.bb.x1 + (n.bb.x2 - n.bb.x1) * 0.56, cy: n.bb.y1 + 13, r: 6 };
+  const m = 2;
+  const x1 = Math.min(c.bb.x1, n.bb.x1) - m;
+  const y1 = Math.min(c.bb.y1, n.bb.y1, sun.cy - sun.r) - m;
+  const x2 = Math.max(c.bb.x2, n.bb.x2) + m;
+  const y2 = Math.max(c.bb.y2, n.bb.y2) + m;
+  return {
+    c: shiftPath(c.d, -x1, -y1),
+    n: shiftPath(n.d, -x1, -y1),
+    sun: { cx: round(sun.cx - x1), cy: round(sun.cy - y1), r: sun.r },
+    w: round(x2 - x1),
+    h: round(y2 - y1),
+  };
+}
+
+/** Trasla un tracciato assoluto (solo comandi M L Q C Z, come quelli di serialize). */
+function shiftPath(d, dx, dy) {
+  return d.replace(/([MLQC])([^MLQCZ]+)/g, (_, cmd, args) => {
+    const v = args.trim().split(/[\s,]+/).map(Number);
+    return cmd + v.map((n, i) => num(n + (i % 2 ? dy : dx))).join(" ");
+  });
+}
+
+export const MONOGRAM = buildMonogram(FONT_MONOGRAM);
+export const MONOGRAM_SMALL = buildMonogram(FONT_MONOGRAM_SMALL);
+export const SYMBOL_W = MONOGRAM.w;
+export const SYMBOL_H = MONOGRAM.h;
+
+/** Palette del monogramma per fondo. */
+export const MONOGRAM_TONES = {
+  light: { c: C.ink, n: C.ral5024Deep, sun: C.miele },
+  night: { c: C.calce, n: C.azzurro, sun: C.miele },
+};
+
+/**
+ * Monogramma a colori. `simple` usa il taglio pesante per le piccole misure
+ * (favicon ≤ 48 px), centrato nello stesso riquadro SYMBOL_W × SYMBOL_H.
+ */
+export function symbolColor({ x = 0, y = 0, scale = 1, simple = false, night = false, tones } = {}) {
+  const k = tones ?? MONOGRAM_TONES[night ? "night" : "light"];
+  const M = simple ? MONOGRAM_SMALL : MONOGRAM;
+  const fit = Math.min(SYMBOL_W / M.w, SYMBOL_H / M.h);
+  const ox = (SYMBOL_W - M.w * fit) / 2;
+  const oy = (SYMBOL_H - M.h * fit) / 2;
+  return `<g transform="translate(${round(x)} ${round(y)}) scale(${scale})"><g transform="translate(${round(ox)} ${round(oy)}) scale(${round(fit * 10000) / 10000})">
+  <path d="${M.c}" fill="${k.c}"/>
+  <path d="${M.n}" fill="${k.n}"/>
+  <circle cx="${M.sun.cx}" cy="${M.sun.cy}" r="${M.sun.r}" fill="${k.sun}"/>
+</g></g>`;
+}
+
+/** Monogramma monocromatico (stampa, timbri, incisioni, Safari pinned tab). */
+export function symbolMono({ x = 0, y = 0, scale = 1, color = C.ink, simple = false } = {}) {
+  return symbolColor({ x, y, scale, simple, tones: { c: color, n: color, sun: color } });
+}
+
+export const FONT_DISPLAY = "Fraunces-Wordmark.ttf"; // tondo wght 300, opsz 144, SOFT 0
+export const FONT_TEXT = "Manrope-500.ttf";
+export const WORDMARK_TRACKING = 0.16;
 
 /**
  * Wordmark su due righe: COSTANORAMA (serif, nome unico del brand) +
@@ -116,11 +169,11 @@ export const DESCRIPTOR = "AGRITURISMO & RESIDENZE";
 export function wordmark({ x = 0, y = 0, capHeight = 40, color = C.ink, accent = C.ral5024, align = "left", descriptor = true } = {}) {
   const fDisp = font(FONT_DISPLAY);
   const dispSize = capHeight / (fDisp.tables.os2.sCapHeight / fDisp.unitsPerEm);
-  const probe = textPath(BRAND_WORD, { file: FONT_DISPLAY, size: dispSize, tracking: 0.05 });
+  const probe = textPath(BRAND_WORD, { file: FONT_DISPLAY, size: dispSize, tracking: WORDMARK_TRACKING });
   const width = probe.width;
   const ox = align === "center" ? x - width / 2 : x;
   const baseTop = y + capHeight;
-  const topP = textPath(BRAND_WORD, { file: FONT_DISPLAY, size: dispSize, tracking: 0.05, x: ox, y: baseTop });
+  const topP = textPath(BRAND_WORD, { file: FONT_DISPLAY, size: dispSize, tracking: WORDMARK_TRACKING, x: ox, y: baseTop });
   if (!descriptor) {
     return { svg: `<g><path d="${topP.d}" fill="${color}"/></g>`, width, height: capHeight };
   }
@@ -156,38 +209,31 @@ export function svgDoc(w, h, body, { bg } = {}) {
   }${body}</svg>\n`;
 }
 
-export const round = (n) => Math.round(n * 100) / 100;
 
-/** Logo orizzontale: simbolo + wordmark. */
-export function logoHorizontal({ variant = "color", textColor, accent, pad = 0 } = {}) {
-  const h = 96;
-  const capHeight = 34;
-  const gap = 26;
-  const wm = wordmark({ x: 0, y: 0, capHeight, color: textColor, accent });
-  const textBlockH = wm.height;
-  const sym =
-    variant === "mono"
-      ? symbolMono({ x: pad, y: pad, color: textColor })
-      : symbolColor({ x: pad, y: pad });
-  const tx = pad + SYMBOL_W + gap;
-  const ty = pad + (h - textBlockH) / 2 + 6; // compensazione ottica: l'arco pesa in alto
-  const wm2 = wordmark({ x: tx, y: ty, capHeight, color: textColor, accent });
-  const W = tx + wm2.width + pad;
-  const H = h + pad * 2;
-  return { w: W, h: H, body: sym + wm2.svg };
+/** Logo orizzontale: monogramma + wordmark (il monogramma è alto 2,9 × le maiuscole). */
+export function logoHorizontal({ variant = "color", textColor, accent, pad = 0, night = false } = {}) {
+  const capHeight = 30;
+  const symH = capHeight * 2.9;
+  const k = symH / SYMBOL_H;
+  const gap = capHeight * 0.95;
+  const probe = wordmark({ capHeight, color: textColor, accent });
+  const H = Math.max(symH, probe.height) + pad * 2;
+  const sym = variant === "mono" ? symbolMono({ x: pad, y: pad, scale: k, color: textColor }) : symbolColor({ x: pad, y: pad, scale: k, night });
+  const tx = pad + SYMBOL_W * k + gap;
+  const ty = pad + (symH - probe.height) / 2;
+  const wm = wordmark({ x: tx, y: ty, capHeight, color: textColor, accent });
+  return { w: tx + wm.width + pad, h: H, body: sym + wm.svg };
 }
 
-/** Logo verticale (stacked): simbolo centrato sopra il wordmark. */
-export function logoStacked({ variant = "color", textColor, accent, pad = 0 } = {}) {
+/** Logo verticale (stacked): monogramma centrato sopra il wordmark. */
+export function logoStacked({ variant = "color", textColor, accent, pad = 0, night = false } = {}) {
   const capHeight = 30;
+  const symH = capHeight * 4.2;
+  const k = symH / SYMBOL_H;
   const probe = wordmark({ capHeight, color: textColor, accent });
-  const W = Math.max(probe.width, SYMBOL_W) + pad * 2;
-  const symX = (W - SYMBOL_W) / 2;
-  const sym =
-    variant === "mono"
-      ? symbolMono({ x: symX, y: pad, color: textColor })
-      : symbolColor({ x: symX, y: pad });
-  const ty = pad + SYMBOL_H + 22;
+  const W = Math.max(probe.width, SYMBOL_W * k) + pad * 2;
+  const sym = variant === "mono" ? symbolMono({ x: (W - SYMBOL_W * k) / 2, y: pad, scale: k, color: textColor }) : symbolColor({ x: (W - SYMBOL_W * k) / 2, y: pad, scale: k, night });
+  const ty = pad + symH + capHeight * 1.1;
   const wm = wordmark({ x: W / 2, y: ty, capHeight, color: textColor, accent, align: "center" });
   return { w: W, h: ty + wm.height + pad, body: sym + wm.svg };
 }
@@ -198,15 +244,13 @@ export function logoWordmark({ textColor, accent, pad = 0 } = {}) {
   return { w: wm.width + pad * 2, h: wm.height + pad * 2, body: wm.svg };
 }
 
-/** Icona applicazione: quadrato Inchiostro con simbolo a colori centrato. */
+/** Icona applicazione: fondo Inchiostro con il monogramma in tinte notte, centrato otticamente. */
 export function appIcon({ size = 1024, radius = 0, maskable = false, simple = false, bg = C.ink } = {}) {
   // safe-zone maskable: il contenuto deve stare in un cerchio di raggio 40%
-  const fill = maskable ? 0.5 : simple ? 0.8 : 0.66;
-  const scale = (size * fill) / SYMBOL_H;
-  const w = SYMBOL_W * scale;
-  const h = SYMBOL_H * scale;
-  const x = (size - w) / 2;
-  const y = (size - h) / 2 + (simple ? size * 0.01 : 0);
-  const rect = radius ? `<rect width="${size}" height="${size}" rx="${radius}" fill="${bg}"/>` : `<rect width="${size}" height="${size}" fill="${bg}"/>`;
-  return svgDoc(size, size, rect + symbolColor({ x: round(x), y: round(y), scale, simple }));
+  const fill = maskable ? 0.56 : simple ? 0.9 : 0.68;
+  const scale = (size * fill) / Math.max(SYMBOL_W, SYMBOL_H);
+  const x = (size - SYMBOL_W * scale) / 2;
+  const y = (size - SYMBOL_H * scale) / 2;
+  const rect = `<rect width="${size}" height="${size}"${radius ? ` rx="${radius}"` : ""} fill="${bg}"/>`;
+  return svgDoc(size, size, rect + symbolColor({ x: round(x), y: round(y), scale, simple, night: bg === C.ink || bg === C.notte }));
 }
