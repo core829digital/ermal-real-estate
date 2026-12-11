@@ -56,10 +56,10 @@ export function ResidencesShowcase({ items }: { items: ShowcaseItem[] }) {
             <h2 id="residenze-title" className="display mt-5 text-[3.4rem] sm:text-7xl">
               Sei case,
               <br />
-              <em className="text-brand-fg">un solo orizzonte.</em>
+              <em className="text-accent">un solo orizzonte.</em>
             </h2>
             <p className="mt-6 max-w-sm leading-relaxed text-fg-muted">
-              Dal casale con piscina per le famiglie alla suite romantica nella torre: ogni residenza è indipendente, arredata con materiali naturali e affacciata sulle colline.
+              Dal casale con piscina per le famiglie alla suite romantica nella torre. Ogni casa ha la sua porta, i suoi materiali naturali e la sua finestra sulle colline: scegli quella che ti somiglia.
             </p>
           </div>
           <Link href="/appartamenti" className="group mt-10 inline-flex items-center gap-3 text-sm font-semibold">
@@ -70,13 +70,13 @@ export function ResidencesShowcase({ items }: { items: ShowcaseItem[] }) {
           </Link>
         </div>
 
-        {items.map((a, i) => (
+        {items.map((a) => (
           <Link
             key={a.slug}
             href={`/appartamenti/${a.slug}`}
             className="group relative flex w-[82vw] shrink-0 snap-start flex-col sm:w-[24rem] lg:w-[29rem]"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-brand-mist">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.75rem] bg-bg-elev">
               <div data-parallax className="absolute inset-[-8%]">
                 <Image
                   src={a.photo.src}
@@ -86,16 +86,17 @@ export function ResidencesShowcase({ items }: { items: ShowcaseItem[] }) {
                   className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0" />
-              <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[0.68rem] font-semibold tracking-[0.14em] text-inchiostro uppercase backdrop-blur">
-                {a.category}
-              </span>
-              <span className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-white/90 text-inchiostro opacity-0 backdrop-blur transition-all duration-500 group-hover:rotate-45 group-hover:opacity-100">
-                <ArrowUpRight className="size-5" />
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <p className="text-xs font-semibold tabular-nums opacity-80">0{i + 1} / 0{items.length}</p>
-                <h3 className="display mt-2 text-4xl">{a.name}</h3>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
+                <div>
+                  <span className="inline-block rounded-full bg-white/90 px-3 py-1.5 text-[0.66rem] font-semibold tracking-[0.14em] text-inchiostro uppercase backdrop-blur">
+                    {a.category}
+                  </span>
+                  <h3 className="display mt-3 text-4xl">{a.name}</h3>
+                </div>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/90 text-inchiostro backdrop-blur transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight className="size-5" />
+                </span>
               </div>
             </div>
             <div className="mt-4 flex items-center justify-between gap-4 px-1">

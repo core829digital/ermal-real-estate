@@ -191,8 +191,8 @@ write(
 // ---------------------------------------------------------------------------
 const fontUrl = (f) => "data:font/ttf;base64," + fs.readFileSync(path.join(root, "brand/fonts", f)).toString("base64");
 const fontFace = `
-@font-face{font-family:"Instrument Serif";src:url("${fontUrl("InstrumentSerif-Regular.ttf")}")}
-@font-face{font-family:"Instrument Serif";font-style:italic;src:url("${fontUrl("InstrumentSerif-Italic.ttf")}")}
+@font-face{font-family:"Fraunces";src:url("${fontUrl("Fraunces-Regular.ttf")}")}
+@font-face{font-family:"Fraunces";font-style:italic;src:url("${fontUrl("Fraunces-RegularItalic.ttf")}")}
 @font-face{font-family:"Manrope";font-weight:500;src:url("${fontUrl("Manrope-500.ttf")}")}
 @font-face{font-family:"Manrope";font-weight:600;src:url("${fontUrl("Manrope-600.ttf")}")}`;
 
@@ -200,7 +200,7 @@ const fontFace = `
 function landscape(w, h, { night = false, horizon = 0.66, sun = [0.84, 0.2] } = {}) {
   const sky = night
     ? `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.notte}"/><stop offset="1" stop-color="${C.cypress}"/></linearGradient>`
-    : `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.azzurroMist}"/><stop offset="1" stop-color="${C.azzurro}"/></linearGradient>`;
+    : `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.calce}"/><stop offset="0.62" stop-color="#F6E2CB"/><stop offset="1" stop-color="#EFC9A0"/></linearGradient>`;
   const band = (1 - horizon) / 3;
   const y = (k) => h * (horizon + band * k);
   const hill = (k, amp, fill, op = 1) => {
@@ -210,7 +210,7 @@ function landscape(w, h, { night = false, horizon = 0.66, sun = [0.84, 0.2] } = 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none">
 <defs>${sky}</defs>
 <rect width="${w}" height="${h}" fill="url(#sky)"/>
-<circle cx="${w * sun[0]}" cy="${h * sun[1]}" r="${Math.min(w, h) * 0.055}" fill="${night ? C.azzurro : "#FFFFFF"}" opacity="${night ? 0.8 : 0.95}"/>
+<circle cx="${w * sun[0]}" cy="${h * sun[1]}" r="${Math.min(w, h) * 0.055}" fill="${night ? C.azzurro : C.miele}" opacity="${night ? 0.8 : 0.9}"/>
 ${hill(0, 0.07, night ? C.hillDeep : C.hillMid)}
 ${hill(1, 0.06, night ? C.cypress : C.ral5024)}
 ${hill(2, 0.05, night ? C.notte : C.hillDeep)}
@@ -226,7 +226,7 @@ const SOCIAL = path.join(KIT, "04-social");
 const socialHtml = (w, h, inner, { night = false, horizon, sun } = {}) => `<!doctype html><html><head><style>${fontFace}
 html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:Manrope}
 .bg{position:absolute;inset:0}.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${h * 0.04}px}
-.tag{font-family:"Instrument Serif";font-style:italic;color:${night ? "#fff" : C.ink};font-size:${Math.round(h * 0.07)}px;letter-spacing:.01em}
+.tag{font-family:"Fraunces";font-style:italic;color:${night ? C.miele : C.cotto};font-size:${Math.round(h * 0.07)}px;letter-spacing:.01em}
 .kicker{font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:${night ? C.azzurro : C.ral5024Deep};font-size:${Math.max(12, Math.round(h * 0.024))}px}
 </style></head><body><div class="bg">${landscape(w, h, { night, horizon, sun })}</div><div class="c">${inner}</div></body></html>`;
 
@@ -259,7 +259,7 @@ await renderHtml(socialHtml(1080, 1920, `<div style="margin-top:-300px">${sized(
   const html = `<!doctype html><html><head><style>${fontFace}html,body{margin:0;background:#fff;font-family:Manrope}
   .w{display:flex;align-items:center;gap:28px;padding:22px 26px;width:1200px;height:320px;box-sizing:border-box}
   .r{border-left:2px solid ${C.pietra};padding-left:28px;color:${C.ink};font-size:26px;line-height:1.5}
-  .r b{font-family:"Instrument Serif";font-weight:400;font-size:40px;display:block}
+  .r b{font-family:"Fraunces";font-weight:400;font-size:40px;display:block}
   .r span{color:${C.ral5024Deep};letter-spacing:.2em;text-transform:uppercase;font-size:18px;font-weight:600}</style></head>
   <body><div class="w">${sized(svgFiles["logo-verticale-colori"].svg, 220)}<div class="r"><b>Nome Cognome</b><span>Ospitalità · Costanorama</span><br>+39 000 000 0000 · info@costanorama.it</div></div></body></html>`;
   await renderHtml(html, 1200, 320, path.join(SOCIAL, "firma-email-600x160@2x.png"));

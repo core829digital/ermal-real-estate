@@ -53,7 +53,7 @@ export function BrandSymbol({ className, variant = "color", title }: { className
   );
 }
 
-/** Logo orizzontale: simbolo + COSTANORAMA (Instrument Serif, tracking 0.05em). */
+/** Logo orizzontale: simbolo + COSTANORAMA (Fraunces, tracking 0.05em). */
 export function Logo({ className, descriptor = false, symbolClassName }: { className?: string; descriptor?: boolean; symbolClassName?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>

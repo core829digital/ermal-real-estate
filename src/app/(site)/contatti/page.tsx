@@ -24,7 +24,7 @@ export default async function ContactPage() {
       <section className="container-x pt-40 pb-16 sm:pt-48">
         <p className="eyebrow">Contatti</p>
         <SplitReveal as="h1" immediate className="display mt-5 max-w-5xl text-[clamp(3rem,8vw,7.5rem)]">
-          Parliamo del tuo <em className="text-brand-fg">prossimo orizzonte.</em>
+          Parliamo del tuo <em className="text-accent">prossimo orizzonte.</em>
         </SplitReveal>
       </section>
       <section className="container-x grid gap-14 pb-28 lg:grid-cols-12">

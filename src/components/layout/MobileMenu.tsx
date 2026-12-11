@@ -35,7 +35,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
               <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.8, delay: 0.15 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}>
                 <Link href={item.href} onClick={onClose} className="group flex items-baseline gap-4 py-1.5">
                   <span className="text-xs font-semibold tabular-nums text-fg-subtle">0{i + 1}</span>
-                  <span className="display text-[2.9rem] transition-colors group-hover:text-brand-fg">{item.label}</span>
+                  <span className="display text-[2.9rem] transition-colors group-hover:text-accent">{item.label}</span>
                 </Link>
               </motion.div>
             </li>

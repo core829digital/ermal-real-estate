@@ -48,13 +48,13 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
           </span>
           <div>
             <p className="font-semibold">Ci siamo quasi.</p>
-            <p className={cn("mt-1 text-sm", inverse ? "text-[#A8BAC3]" : "text-fg-muted")}>Ti abbiamo inviato un’email: conferma l’iscrizione con un clic.</p>
+            <p className={cn("mt-1 text-sm", inverse ? "text-[#b3aa9c]" : "text-fg-muted")}>Ti abbiamo inviato un’email: conferma l’iscrizione con un clic.</p>
           </div>
         </motion.div>
       ) : (
         <motion.form key="form" onSubmit={submit} exit={{ opacity: 0, y: -10 }} className="relative space-y-3" noValidate>
           <Honeypot value={hp} onChange={setHp} />
-          <div className={cn("flex items-center gap-2 rounded-full border p-1.5 pl-5 transition-colors", inverse ? "border-white/20 bg-white/5 focus-within:border-azzurro" : "border-line bg-surface focus-within:border-brand")}>
+          <div className={cn("flex items-center gap-2 rounded-full border p-1.5 pl-5 transition-colors", inverse ? "border-white/20 bg-white/5 focus-within:border-miele" : "border-line bg-surface focus-within:border-brand")}>
             <label htmlFor="nl-email" className="sr-only">
               Email
             </label>
@@ -66,7 +66,7 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
               placeholder="La tua email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={cn("min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] outline-none", inverse ? "placeholder:text-[#8FA2AB]" : "placeholder:text-fg-subtle")}
+              className={cn("min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] outline-none", inverse ? "placeholder:text-[#998f82]" : "placeholder:text-fg-subtle")}
             />
             <button
               type="submit"
@@ -74,7 +74,7 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
               aria-label="Iscriviti alla newsletter"
               className={cn(
                 "group grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-500 active:scale-95 disabled:opacity-60",
-                inverse ? "bg-azzurro text-inchiostro" : "bg-fg text-bg"
+                inverse ? "bg-miele text-inchiostro" : "bg-fg text-bg"
               )}
             >
               {state === "loading" ? (
@@ -90,7 +90,7 @@ export function NewsletterForm({ tone = "default" }: { tone?: "default" | "inver
               {message}
             </p>
           )}
-          <p className={cn("text-xs leading-relaxed", inverse ? "text-[#8FA2AB]" : "text-fg-subtle")}>
+          <p className={cn("text-xs leading-relaxed", inverse ? "text-[#998f82]" : "text-fg-subtle")}>
             Una email al mese, niente spam. Iscrivendoti accetti l’
             <Link href="/privacy" className="underline underline-offset-2">
               informativa privacy

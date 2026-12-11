@@ -103,7 +103,7 @@ export function trackingFor(text, file, size, targetWidth) {
   return (targetWidth - base) / (size * (text.length - 1));
 }
 
-export const FONT_DISPLAY = "InstrumentSerif-Regular.ttf";
+export const FONT_DISPLAY = "Fraunces-Regular.ttf";
 export const FONT_TEXT = "Manrope-600.ttf";
 
 /**

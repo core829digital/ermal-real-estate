@@ -38,3 +38,4 @@ tavola-degustazione.jpg  https://images.unsplash.com/photo-1598306442928-4d90f32
 tavola-fragole.jpg  https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad
 tavola-uva.jpg  https://images.unsplash.com/photo-1474722883778-792e7990302f
 tavola-cena.jpg  https://images.unsplash.com/photo-1414235077428-338989a2e8c0
+toscana-tramonto.jpg  https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e  (Luca Micheli, Unsplash License)

@@ -47,16 +47,19 @@ const SWATCHES = [
   { key: "notte", ral: "Neutro" },
   { key: "calce", ral: "Neutro" },
   { key: "pietra", ral: "Neutro" },
+  { key: "cotto", ral: "Accento caldo" },
+  { key: "miele", ral: "Accento caldo" },
 ];
 
 const PAIRS = [
   ["ink", "calce", "Testo principale su fondo chiaro"],
   ["ral5024Deep", "calce", "Link, titoli accentati"],
-  ["ral5024Deep", "azzurroMist", "Testo su fondi delicati"],
-  ["ink", "azzurro", "Testo su ciano pastello"],
+  ["ink", "azzurro", "Testo su ciano pastello e Bruma"],
   ["ink", "ral5024", "Testo su RAL 5024 (pulsanti, bande)"],
   ["azzurro", "notte", "Accenti su Dark Mode"],
   ["calce", "notte", "Testo su Dark Mode"],
+  ["cotto", "calce", "Corsivi emotivi, dettagli caldi"],
+  ["miele", "notte", "Accenti caldi su Dark Mode"],
   ["ral5024", "calce", "Solo elementi grafici / testo grande"],
 ];
 const level = (r) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA grande" : "Solo decorativo");
@@ -65,7 +68,7 @@ const level = (r) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA grande" : 
 let n = 0;
 const page = (body, { cls = "", foot = true } = {}) => {
   n += 1;
-  return `<section class="page ${cls}">${body}${foot ? `<footer><span>COSTANORAMA · Linee guida del marchio · v1.0</span><span>${String(n).padStart(2, "0")}</span></footer>` : ""}</section>`;
+  return `<section class="page ${cls}">${body}${foot ? `<footer><span>COSTANORAMA · Linee guida del marchio · v1.1</span><span>${String(n).padStart(2, "0")}</span></footer>` : ""}</section>`;
 };
 const head = (eyebrow, title) => `<p class="eyebrow">${eyebrow}</p><h2>${title}</h2>`;
 
@@ -75,7 +78,7 @@ const cover = page(
       <img src="${kit("01-logo/svg/logo-verticale-colori.svg")}" class="cover-logo" alt="">
     </div>
     <div class="cover-right">
-      <p class="eyebrow">Brand book · v1.0 · Dicembre 2026</p>
+      <p class="eyebrow">Brand book · v1.1 · Dicembre 2026</p>
       <h1>Linee guida<br><em>del marchio.</em></h1>
       <p class="lead">Nome, simbolo, colori, tipografia e regole d'uso del marchio COSTANORAMA, agriturismo &amp; residenze a Costallaia, Toscana.</p>
       <p class="small">Progettato da CORE829 SRL per il cliente.</p>
@@ -174,9 +177,9 @@ const sw = (s) => {
   </div>`;
 };
 const colors = page(
-  `${head("05 · Colori", "RAL 5024<br><em>e ciano pastello.</em>")}
+  `${head("05 · Colori", "RAL 5024 e ciano,<br><em>nella luce di Toscana.</em>")}
   <div class="swatches">${SWATCHES.map(sw).join("")}</div>
-  <div class="ratio"><span style="flex:58;background:${C.calce.hex}">Calce 58%</span><span style="flex:18;background:${C.ink.hex};color:#fff">Inchiostro 18%</span><span style="flex:14;background:${C.ral5024.hex};color:#10222C">RAL 5024 14%</span><span style="flex:10;background:${C.azzurro.hex}">Ciano 10%</span></div>
+  <div class="ratio"><span style="flex:50;background:${C.calce.hex}">Travertino 50%</span><span style="flex:18;background:${C.ink.hex};color:#fff">Inchiostro 18%</span><span style="flex:14;background:${C.ral5024.hex};color:#10222C">RAL 5024 14%</span><span style="flex:8;background:${C.azzurro.hex}">Ciano 8%</span><span style="flex:6;background:${C.cotto.hex};color:#fff">Cotto 6%</span><span style="flex:4;background:${C.miele.hex}">4%</span></div>
   <p class="note">* CMYK indicativo, calcolato senza profilo colore: per la stampa far verificare allo stampatore con profilo FOGRA39 / ISO Coated v2. Il RAL 5024 è uno standard di vernici: i valori HEX sono la sua resa a schermo. Per insegne, facciate e arredi usare il riferimento RAL originale.</p>`
 );
 
@@ -189,16 +192,16 @@ const access = page(
       return `<tr><td><span class="chip" style="color:${C[fg].hex};background:${C[bg].hex}">Aa</span></td><td>${C[fg].name}</td><td>${C[bg].name}</td><td class="num">${r.toFixed(2)}:1</td><td><span class="lvl ${r >= 4.5 ? "ok" : r >= 3 ? "mid" : "ko"}">${level(r)}</span></td><td>${use}</td></tr>`;
     }).join("")}</tbody>
   </table>
-  <p class="note">Il RAL 5024 puro su fondi chiari non raggiunge il contrasto AA per il testo normale: per testi e link si usa sempre il <strong>RAL 5024 Profondo</strong>. Il ciano pastello è un colore di superficie e di accento su fondi scuri, mai per testi su fondo chiaro.</p>`
+  <p class="note">Il RAL 5024 puro su fondi chiari non raggiunge il contrasto AA per il testo normale: per testi e link si usa sempre il <strong>RAL 5024 Profondo</strong>. Il ciano pastello è un colore di superficie e di accento su fondi scuri, mai per testi su fondo chiaro. Cotto e Miele sono accenti caldi di supporto: non sostituiscono mai i colori del marchio nel logo.</p>`
 );
 
 const type = page(
   `${head("07 · Tipografia", "Un serif da paesaggio,<br><em>un sans da ospitalità.</em>")}
   <div class="type">
     <div>
-      <p class="type-name">Instrument Serif</p>
+      <p class="type-name">Fraunces</p>
       <p class="type-sample serif">Aa Bb Cc<br><em>A perdita d'occhio.</em></p>
-      <p>Titoli, logotipo, citazioni. Regular e Italic. Grandi dimensioni, interlinea stretta (1–1.05), tracking leggermente negativo. Il corsivo marca la parola emotiva della frase.</p>
+      <p>Titoli, logotipo, citazioni. Serif "morbido" (asse SOFT al massimo): curve piene e calde, da insegna di bottega. Pesi 300–600 con taglio ottico automatico, Regular e Italic. Interlinea stretta (0.95–1.05), tracking leggermente negativo. Il corsivo marca la parola emotiva della frase.</p>
     </div>
     <div>
       <p class="type-name">Manrope</p>
@@ -276,31 +279,31 @@ const content = page(
     <div><h3>02-simbolo</h3><p>Simbolo completo e semplificato, colori e monocromatico. SVG + PNG 512/1024/2048 px.</p></div>
     <div><h3>03-icone-dispositivi</h3><p>Favicon, iOS, Android (anche maskable), macOS, Windows, manifest e snippet HTML.</p></div>
     <div><h3>04-social</h3><p>Open Graph giorno/notte, story, banner LinkedIn e Facebook, firma email.</p></div>
-    <div><h3>fonts</h3><p>Instrument Serif e Manrope (TTF) con licenze OFL.</p></div>
+    <div><h3>fonts</h3><p>Fraunces e Manrope (TTF) con licenze OFL.</p></div>
     <div><h3>tokens.json</h3><p>Valori ufficiali di colori e caratteri: fonte unica per sito, kit e questo documento.</p></div>
   </div>
   <div class="sign">
     <img src="${kit("02-simbolo/svg/simbolo-colori.svg")}" alt="">
-    <p><strong>CORE829 SRL</strong><br>Sviluppo software, marketing e servizi digitali<br>Documento v1.0 · Dicembre 2026</p>
+    <p><strong>CORE829 SRL</strong><br>Sviluppo software, marketing e servizi digitali<br>Documento v1.1 · Dicembre 2026</p>
   </div>`
 );
 
 const fontFace = (fam, file, weight = 400, style = "normal") => `@font-face{font-family:"${fam}";src:url("${f(`brand/fonts/${file}`)}");font-weight:${weight};font-style:${style}}`;
 const css = `
-${fontFace("IS", "InstrumentSerif-Regular.ttf")}${fontFace("IS", "InstrumentSerif-Italic.ttf", 400, "italic")}
+${fontFace("IS", "Fraunces-Regular.ttf")}${fontFace("IS", "Fraunces-RegularItalic.ttf", 400, "italic")}
 ${[400, 500, 600, 700].map((w) => fontFace("MR", `Manrope-${w}.ttf`, w)).join("")}
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:MR,sans-serif;color:${C.ink.hex};font-size:10.5pt;line-height:1.55}
 .page{width:297mm;height:210mm;padding:18mm 20mm 16mm;background:${C.calce.hex};position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
-.page.sky{background:linear-gradient(170deg,${C.azzurroMist.hex} 0%,${C.azzurro.hex} 100%)}
+.page.sky{background:linear-gradient(170deg,${C.calce.hex} 0%,#F6E2CB 60%,#EFC9A0 100%)}
 footer{position:absolute;left:20mm;right:20mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#5a6970}
 .eyebrow{font-size:8pt;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:${C.ral5024Deep.hex};margin-bottom:4mm}
 h1,h2,.serif,.quote,.result,.type-name{font-family:IS,serif;font-weight:400}
 h1{font-size:64pt;line-height:.98;letter-spacing:-.01em}
 h2{font-size:34pt;line-height:1;letter-spacing:-.005em;margin-bottom:9mm}
-h1 em,h2 em{color:${C.ral5024Deep.hex}}
+h1 em,h2 em{color:${C.cotto.hex}}
 h3{font-size:9pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2mm}
 .lead{font-size:14pt;line-height:1.5;max-width:120mm;margin-top:8mm;color:#2c3e48}
 .small{margin-top:6mm;font-size:9pt;color:#4a5a63}

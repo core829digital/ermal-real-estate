@@ -40,7 +40,7 @@ export function Gallery({ photos, name }: { photos: { src: string; alt: string }
             key={p.src}
             type="button"
             onClick={() => setIndex(i)}
-            className={cn("group relative overflow-hidden bg-brand-mist", i === 0 ? "col-span-4 row-span-2 sm:col-span-2" : "hidden sm:block", tiles.length < 5 && i === tiles.length - 1 && "col-span-2")}
+            className={cn("group relative overflow-hidden bg-bg-elev", i === 0 ? "col-span-4 row-span-2 sm:col-span-2" : "hidden sm:block", tiles.length < 5 && i === tiles.length - 1 && "col-span-2")}
             aria-label={`Apri foto ${i + 1} di ${photos.length}: ${p.alt}`}
           >
             <Image src={p.src} alt={p.alt} fill priority={i === 0} sizes={i === 0 ? "(min-width:640px) 50vw, 100vw" : "25vw"} className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />

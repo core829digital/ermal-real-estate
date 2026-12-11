@@ -38,7 +38,7 @@ export default async function ManageBookingPage({ params, searchParams }: PagePr
           <h1 className="display mt-5 text-5xl sm:text-7xl">
             {b.status === "confirmed" ? (
               <>
-                Grazie, {b.guestName.split(" ")[0]}. <em className="text-brand-fg">Vi aspettiamo.</em>
+                Grazie, {b.guestName.split(" ")[0]}. <em className="text-accent">Vi aspettiamo.</em>
               </>
             ) : b.status === "pending" ? (
               "Quasi fatto."

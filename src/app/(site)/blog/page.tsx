@@ -18,7 +18,7 @@ export default function BlogPage() {
       <section className="container-x pt-40 pb-16 sm:pt-48">
         <p className="eyebrow">Journal</p>
         <SplitReveal as="h1" immediate className="display mt-5 max-w-4xl text-[clamp(3rem,8vw,7.5rem)]">
-          Storie di <em className="text-brand-fg">stagione.</em>
+          Storie di <em className="text-accent">stagione.</em>
         </SplitReveal>
       </section>
 
@@ -29,10 +29,10 @@ export default function BlogPage() {
               <Image src={first.cover.src} alt={first.cover.alt} fill priority sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
             </div>
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.16em] text-brand-fg uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
                 {first.category} · {formatDateLong(first.date)} · {first.readingMinutes} min
               </p>
-              <h2 className="display mt-4 text-5xl leading-[1.02] transition-colors group-hover:text-brand-fg sm:text-6xl">{first.title}</h2>
+              <h2 className="display mt-4 text-5xl leading-[1.02] transition-colors group-hover:text-accent sm:text-6xl">{first.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-fg-muted">{first.excerpt}</p>
               <span className="mt-8 inline-block text-sm font-semibold link-underline">Leggi l’articolo</span>
             </div>
@@ -48,10 +48,10 @@ export default function BlogPage() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
                   <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
                 </div>
-                <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-brand-fg uppercase">
+                <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
                   {p.category} · {p.readingMinutes} min
                 </p>
-                <h2 className="display mt-3 text-3xl leading-tight transition-colors group-hover:text-brand-fg">{p.title}</h2>
+                <h2 className="display mt-3 text-3xl leading-tight transition-colors group-hover:text-accent">{p.title}</h2>
                 <p className="mt-2 line-clamp-2 text-[0.95rem] leading-relaxed text-fg-muted">{p.excerpt}</p>
               </Link>
             </Reveal>

@@ -8,52 +8,63 @@
 /* Valori ufficiali in brand/tokens.json — contrasti verificati WCAG.  */
 /* ------------------------------------------------------------------ */
 :root {
+  /* Brand — invariati */
   --ral5024: #6093ac; /* Pastellblau RAL 5024 */
-  --ral5024-deep: #3b6a82; /* testo/link AA su chiaro (5.26:1) */
+  --ral5024-deep: #3b6a82; /* testo/link AA su travertino (5.02:1) */
   --azzurro: #bbe8ed; /* Azzurro pastellato · ciano pastello */
   --bruma: #e6f7f9;
   --collina: #89bbc8;
   --valle: #2f5a70;
   --cipresso: #1e3e4f;
   --inchiostro: #10222c;
-  --notte: #0a161d;
-  --calce: #f5f2ec;
-  --pietra: #e7e1d6;
+  --notte: #0b161b;
+  /* Tavolozza calda: la luce toscana che accoglie */
+  --calce: #f4ecdf; /* travertino */
+  --pietra: #e4d8c6;
+  --cotto: #a4482a; /* terracotta — accento AA su travertino (5.06:1) */
+  --cotto-chiaro: #efd5c2;
+  --miele: #e8b46a; /* luce dorata — accento su notte (9.76:1) */
 
   --bg: var(--calce);
-  --bg-elev: #fbfaf7;
-  --surface: #ffffff;
+  --bg-elev: #f9f3ea;
+  --surface: #fffcf6;
   --fg: var(--inchiostro);
-  --fg-muted: #4a5a63; /* 6.41:1 */
-  --fg-subtle: #5a6970; /* ≥4.5:1 */
-  --line: #e2dccf;
-  --line-strong: #cfc6b5;
+  --fg-muted: #5a5650; /* 6.22:1 */
+  --fg-subtle: #6b655d; /* 4.91:1 */
+  --line: #e4d8c6;
+  --line-strong: #cfbea6;
   --brand: var(--ral5024);
   --brand-fg: var(--ral5024-deep);
   --brand-soft: var(--azzurro);
   --brand-mist: var(--bruma);
+  --accent: var(--cotto);
+  --accent-soft: var(--cotto-chiaro);
+  --glow: var(--miele);
   --on-brand: var(--inchiostro);
   --success: #2f7a55;
   --warning: #a86a12;
   --danger: #b4412f;
-  --shadow-color: 16 34 44;
+  --shadow-color: 60 40 20;
   --ring: var(--ral5024);
   color-scheme: light;
 }
 
 .dark {
   --bg: var(--notte);
-  --bg-elev: #0f2029;
-  --surface: #132630;
-  --fg: #eaf1f4;
-  --fg-muted: #a8bac3; /* 9.15:1 */
-  --fg-subtle: #8fa2ab;
-  --line: #1f3540;
-  --line-strong: #2c4855;
+  --bg-elev: #101e24;
+  --surface: #14232a;
+  --fg: #f1e9dc; /* bianco caldo, 15.2:1 */
+  --fg-muted: #b3aa9c; /* 7.99:1 */
+  --fg-subtle: #998f82; /* 5.77:1 */
+  --line: #1f3038;
+  --line-strong: #2c434d;
   --brand: var(--ral5024);
   --brand-fg: var(--azzurro);
   --brand-soft: #19373e;
   --brand-mist: #0f252a;
+  --accent: var(--miele); /* le finestre accese nella notte */
+  --accent-soft: #33281b;
+  --glow: var(--miele);
   --on-brand: var(--inchiostro);
   --success: #5fbf8d;
   --warning: #e0a948;
@@ -76,6 +87,11 @@
   --color-brand-fg: var(--brand-fg);
   --color-brand-soft: var(--brand-soft);
   --color-brand-mist: var(--brand-mist);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-glow: var(--glow);
+  --color-cotto: var(--cotto);
+  --color-miele: var(--miele);
   --color-on-brand: var(--on-brand);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -92,7 +108,7 @@
   --color-calce: var(--calce);
   --color-pietra: var(--pietra);
 
-  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -134,7 +150,7 @@
     transition: background-color 0.4s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
   }
   ::selection {
-    background: var(--azzurro);
+    background: var(--miele);
     color: var(--inchiostro);
   }
   :focus-visible {
@@ -154,6 +170,22 @@
   input, textarea, select, button {
     font: inherit;
   }
+}
+
+/* Texture a intonaco su tutto il sito: calore tattile, nessun peso (SVG inline, statico). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark body::before {
+  opacity: 0.07;
+  mix-blend-mode: screen;
 }
 
 /* Lenis smooth scroll */
@@ -192,9 +224,14 @@ html.lenis body {
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
+  font-weight: 340;
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  & em {
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
 }
 
 @utility hairline {
@@ -284,4 +321,167 @@ html.theme-switching *::after {
 @keyframes scrollCue {
   0% { transform: translateY(-100%); }
   60%, 100% { transform: translateY(220%); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero "La soglia": una porta ad arco nel muro di calce che si apre   */
+/* sul paesaggio. Geometria in variabili CSS, apertura guidata da GSAP. */
+/* ------------------------------------------------------------------ */
+.hero-stage {
+  --open: 0;
+  --k: calc(1 - var(--open));
+  --aw: min(60vw, 16.5rem); /* larghezza del vano */
+  --ah: min(44svh, calc(var(--aw) * 1.55)); /* altezza del vano */
+  --ab: 10svh; /* altezza del pavimento */
+  --shift: 21svh; /* a vano chiuso, il cielo e l'orizzonte stanno dentro l'arco */
+  --intro-delay: 1s;
+}
+@media (min-width: 1024px) {
+  .hero-stage {
+    --aw: clamp(16rem, 22vw, 23rem);
+    --ah: min(62svh, calc(var(--aw) * 1.62));
+    --shift: 12svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage {
+    --open: 1;
+  }
+}
+.hero-window {
+  clip-path: inset(
+    calc(var(--k) * (100% - var(--ab) - var(--ah)))
+    calc(var(--k) * (50% - var(--aw) / 2))
+    calc(var(--k) * var(--ab))
+    round calc(var(--k) * var(--aw) / 2) calc(var(--k) * var(--aw) / 2) 0 0
+  );
+}
+/* a vano chiuso il paesaggio è inquadrato sul centro dell'arco, non dello schermo */
+.hero-photo,
+.hero-photo-gl {
+  translate: 0 calc(var(--k) * var(--shift));
+}
+.hero-photo {
+  transform: scale(calc(1.14 - var(--open) * 0.14));
+}
+.hero-arch {
+  position: absolute;
+  left: 50%;
+  bottom: var(--ab);
+  width: var(--aw);
+  height: var(--ah);
+  translate: -50% 0;
+  border-radius: 9999px 9999px 0 0;
+}
+.hero-glow {
+  background: radial-gradient(
+    calc(var(--aw) * 1.9) calc(var(--ah) * 0.95) at 50% calc(100% - var(--ab) - var(--ah) * 0.42),
+    color-mix(in oklab, var(--glow) 42%, transparent),
+    color-mix(in oklab, var(--glow) 10%, transparent) 55%,
+    transparent 78%
+  );
+}
+.dark .hero-glow {
+  background: radial-gradient(
+    calc(var(--aw) * 2.1) calc(var(--ah) * 1.05) at 50% calc(100% - var(--ab) - var(--ah) * 0.42),
+    color-mix(in oklab, var(--glow) 30%, transparent),
+    color-mix(in oklab, var(--glow) 7%, transparent) 55%,
+    transparent 80%
+  );
+}
+.hero-floor {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--pietra) 70%, var(--bg)), var(--bg));
+}
+.dark .hero-floor {
+  background: linear-gradient(to bottom, #0f1d23, var(--bg));
+}
+.hero-spill {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: var(--ab);
+  width: calc(var(--aw) * 2.6);
+  translate: -50% 0;
+  clip-path: polygon(30.77% 0, 69.23% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--glow) 62%, transparent), transparent 92%);
+}
+.hero-reveal {
+  box-shadow:
+    inset 0 0 0 1px rgb(40 25 10 / 0.16),
+    inset 16px 12px 26px -14px rgb(40 25 10 / 0.5),
+    inset -6px 0 14px -10px rgb(40 25 10 / 0.25);
+}
+.hero-intro {
+  animation-delay: var(--intro-delay);
+  animation-fill-mode: both;
+}
+@keyframes heroBloom {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes heroRise {
+  from { transform: translateY(108%); }
+  to { transform: none; }
+}
+@keyframes heroSettle {
+  from { scale: 1.12; }
+  to { scale: 1; }
+}
+@keyframes heroDraw {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Soglia d'ingresso (template delle pagine): un vano ad arco si apre  */
+/* nel muro e rivela la pagina. Solo CSS: funziona anche prima del JS. */
+/* ------------------------------------------------------------------ */
+@property --door-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --door-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.threshold {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  --door-x: 0%;
+  --door-y: 0%;
+  -webkit-mask-image: radial-gradient(var(--door-x) var(--door-y) at 50% 100%, transparent 98%, #000 100%);
+  mask-image: radial-gradient(var(--door-x) var(--door-y) at 50% 100%, transparent 98%, #000 100%);
+  animation: thresholdOpen 1s 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.threshold[data-quick] {
+  animation-duration: 0.75s;
+  animation-delay: 0.04s;
+}
+.threshold-mark {
+  animation:
+    fadeUp 0.6s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both,
+    thresholdMarkOut 0.45s 0.6s ease-in both;
+}
+@keyframes thresholdOpen {
+  from { --door-x: 0%; --door-y: 0%; }
+  to { --door-x: 95%; --door-y: 170%; }
+}
+@keyframes thresholdMarkOut {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .threshold {
+    display: none;
+  }
+}
+@keyframes scrollCueX {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(220%); }
 }

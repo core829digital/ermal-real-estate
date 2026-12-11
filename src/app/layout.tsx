@@ -7,14 +7,15 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 // Font del brand (licenza SIL OFL 1.1) serviti localmente: nessuna richiesta a terzi.
-const instrumentSerif = localFont({
-  variable: "--font-instrument-serif",
+// Fraunces: serif variabile "soft" (pesi 300–600, dimensione ottica automatica).
+const fraunces = localFont({
+  variable: "--font-fraunces",
   display: "swap",
   src: [
-    { path: "./fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/Fraunces.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/Fraunces-Italic.woff2", weight: "300 600", style: "italic" },
   ],
-  fallback: ["Times New Roman", "serif"],
+  fallback: ["Iowan Old Style", "Georgia", "serif"],
 });
 
 const manrope = localFont({
@@ -54,8 +55,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F2EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A161D" },
+    { media: "(prefers-color-scheme: light)", color: "#F4ECDF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B161B" },
   ],
   colorScheme: "light dark",
 };
@@ -64,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Il nonce generato dal proxy autorizza l'unico script inline (tema anti-flash).
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="it" suppressHydrationWarning className={`${instrumentSerif.variable} ${manrope.variable}`}>
+    <html lang="it" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

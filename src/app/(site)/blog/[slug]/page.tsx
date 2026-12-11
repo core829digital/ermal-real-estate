@@ -79,7 +79,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-fg-muted hover:text-fg">
           <ArrowLeft className="size-4" /> Journal
         </Link>
-        <p className="mt-10 text-xs font-semibold tracking-[0.16em] text-brand-fg uppercase">
+        <p className="mt-10 text-xs font-semibold tracking-[0.16em] text-accent uppercase">
           {post.category} · {formatDateLong(post.date)} · {post.readingMinutes} min di lettura
         </p>
         <SplitReveal as="h1" immediate className="display mt-5 max-w-5xl text-[clamp(2.8rem,7vw,6.5rem)]">
@@ -107,7 +107,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem]">
                     <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:640px) 30vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
                   </div>
-                  <h3 className="display mt-4 text-2xl leading-tight group-hover:text-brand-fg">{p.title}</h3>
+                  <h3 className="display mt-4 text-2xl leading-tight group-hover:text-accent">{p.title}</h3>
                 </Link>
               ))}
             </div>

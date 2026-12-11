@@ -47,7 +47,7 @@ export default async function ApartmentsPage({ searchParams }: PageProps<"/appar
       <section className="container-x pt-40 pb-14 sm:pt-48">
         <p className="eyebrow">Le residenze</p>
         <SplitReveal as="h1" immediate className="display mt-5 max-w-5xl text-[clamp(3rem,8vw,7.5rem)]">
-          Scegli la tua <em className="text-brand-fg">finestra</em> sulle colline.
+          Scegli la tua <em className="text-accent">finestra</em> sulle colline.
         </SplitReveal>
         <p className="mt-6 max-w-xl leading-relaxed text-fg-muted">Sei residenze indipendenti, dalla suite per due al casale per otto. Seleziona le date per vedere disponibilità e prezzo esatto.</p>
         <div className="mt-12">
@@ -72,7 +72,7 @@ export default async function ApartmentsPage({ searchParams }: PageProps<"/appar
             return (
               <Reveal key={a.slug} delay={(i % 2) * 0.1} as="article" className={cn(!ok && "opacity-60")}>
                 <Link href={`/appartamenti/${a.slug}${qs}`} className="group block">
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] bg-brand-mist">
+                  <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] bg-bg-elev">
                     <Image src={a.photos[0]?.src ?? "/images/casale-piscina.jpg"} alt={a.photos[0]?.alt ?? a.name} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-all duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:opacity-0" />
                     {a.photos[1] && (
                       <Image src={a.photos[1].src} alt="" aria-hidden fill sizes="(min-width:768px) 50vw, 100vw" className="scale-[1.08] object-cover opacity-0 transition-all duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100" />
@@ -91,7 +91,7 @@ export default async function ApartmentsPage({ searchParams }: PageProps<"/appar
                   </div>
                   <div className="mt-6 flex items-start justify-between gap-6">
                     <div>
-                      <h2 className="display text-4xl transition-colors group-hover:text-brand-fg sm:text-5xl">{a.name}</h2>
+                      <h2 className="display text-4xl transition-colors group-hover:text-accent sm:text-5xl">{a.name}</h2>
                       <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-fg-muted">{a.tagline}</p>
                     </div>
                     <div className="shrink-0 text-right">

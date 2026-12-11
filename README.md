@@ -118,7 +118,16 @@ scripts/brand/       generatore del kit di marca
 | Azzurro Pastellato · Ciano | `#BBE8ED` | secondario, cielo, accenti su scuro |
 | Bruma | `#E6F7F9` | fondi delicati |
 | Collina | `#89BBC8` | tinta intermedia |
-| Inchiostro / Notte / Calce | `#10222C` / `#0A161D` / `#F5F2EC` | testi e fondi |
+| Inchiostro / Notte | `#10222C` / `#0B161B` | testi, fondi scuri e Dark Mode |
+| Travertino / Pietra | `#F4ECDF` / `#E4D8C6` | fondo chiaro (muro di calce), bordi e cornici |
+| Cotto | `#A4482A` | accento caldo: corsivi dei titoli, dettagli (AA su Travertino) |
+| Miele | `#E8B46A` | luce dorata: accenti su fondi scuri, bagliori |
+
+Tipografia: **Fraunces** (titoli e logotipo, asse SOFT al massimo) + **Manrope** (testi e interfaccia), entrambi con licenza SIL OFL.
+
+### Direzione creativa: "La soglia"
+
+Il simbolo del marchio è un arco che incornicia le colline: il sito è costruito attorno a questa forma. L'hero è una porta ad arco in un muro di calce che si apre sul paesaggio mentre si scorre (foto viva in WebGL con viraggio dall'ora dorata all'ora blu), ogni pagina si apre con una "soglia", le foto stanno in finestre ad arco e la home si chiude con "La porta è aperta". La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
 
 I valori RAL in HEX sono approssimazioni per schermo (il RAL è uno standard di vernici): per stampa e insegne usare il riferimento RAL originale.
 
