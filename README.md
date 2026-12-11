@@ -60,7 +60,11 @@ npm run lint
 npm run brand
 ```
 
-(`npm run brand` rigenera l'intero kit di marca da `brand/tokens.json`.)
+```bash
+npm run brand:guide
+```
+
+(`npm run brand` rigenera l'intero kit di marca da `brand/tokens.json`; `npm run brand:guide` rigenera il PDF `brand/Costanorama-Linee-guida-marchio.pdf`.)
 
 ## Deploy su Vercel
 

@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "brand": "node scripts/brand/build.mjs"
+    "brand": "node scripts/brand/build.mjs",
+    "brand:guide": "node scripts/brand/guide.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",

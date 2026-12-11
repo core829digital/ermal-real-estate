@@ -45,3 +45,6 @@ next-env.d.ts
 
 # brand: file temporanei
 /brand/.tmp
+
+# pacchetto brand generato (npm run brand:guide + zip)
+/brand/Costanorama-Brand-Kit.zip
