@@ -50,3 +50,12 @@ export function PaymentBadge({ status }: { status: PaymentStatus }) {
 }
 
 export const SOURCE_LABEL = { website: "Sito", manual: "Manuale", core829: "CORE829", block: "Blocco" } as const;
+
+/** Pulsante per scaricare un'esportazione (route handler, non una pagina: niente <Link>). */
+export function DownloadLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a download href={href} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-bg px-4 text-sm font-semibold hover:bg-fg/5">
+      {children}
+    </a>
+  );
+}

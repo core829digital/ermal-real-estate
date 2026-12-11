@@ -185,6 +185,14 @@ export function BookingWidget({ slug, name, maxGuests, minNights, fromCents, ini
                       <>
                         <Row label={`Soggiorno · ${quote.nights} ${quote.nights === 1 ? "notte" : "notti"}`} value={formatEuro(quote.accommodationCents)} />
                         {quote.breakdown.some((n) => n.high) && <p className="-mt-1 text-xs text-fg-subtle">Include {quote.breakdown.filter((n) => n.high).length} notti in alta stagione</p>}
+                        {[...new Set(quote.breakdown.map((n) => n.rule).filter(Boolean))].map((name) => {
+                          const n = quote.breakdown.filter((x) => x.rule === name).length;
+                          return (
+                            <p key={name} className="-mt-1 text-xs font-medium text-brand-fg">
+                              Tariffa «{name}» applicata a {n} {n === 1 ? "notte" : "notti"}
+                            </p>
+                          );
+                        })}
                         <Row label="Pulizie finali" value={formatEuro(quote.cleaningCents)} />
                         <Row label="Totale da pagare online" value={formatEuro(quote.totalCents)} strong />
                         <p className="text-xs text-fg-subtle">Tassa di soggiorno da saldare in struttura: {formatEuro(quote.touristTaxCents)}</p>

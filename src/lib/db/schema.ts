@@ -175,4 +175,49 @@ export const SCHEMA_STATEMENTS: string[] = [
     created_at timestamptz NOT NULL DEFAULT now(),
     expires_at timestamptz NOT NULL
   )`,
+
+  // -------------------------------------------------------------------------
+  // Area operativa (v2): check-in/out, note interne, cronologia, pulizie, tariffe.
+  // ADD COLUMN IF NOT EXISTS: aggiorna anche i database già in produzione.
+  // -------------------------------------------------------------------------
+  `ALTER TABLE bookings ADD COLUMN IF NOT EXISTS checked_in_at timestamptz`,
+  `ALTER TABLE bookings ADD COLUMN IF NOT EXISTS checked_out_at timestamptz`,
+  `ALTER TABLE bookings ADD COLUMN IF NOT EXISTS internal_notes text`,
+  `CREATE INDEX IF NOT EXISTS bookings_guest_email ON bookings (lower(guest_email))`,
+
+  `CREATE TABLE IF NOT EXISTS booking_events (
+    id bigserial PRIMARY KEY,
+    booking_id uuid NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
+    kind text NOT NULL,
+    detail text,
+    actor text,
+    created_at timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS booking_events_booking ON booking_events (booking_id, created_at)`,
+
+  `CREATE TABLE IF NOT EXISTS housekeeping (
+    apartment_id uuid PRIMARY KEY REFERENCES apartments(id) ON DELETE CASCADE,
+    status text NOT NULL DEFAULT 'inspected' CHECK (status IN ('dirty','in_progress','clean','inspected')),
+    note text,
+    updated_by text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS rate_rules (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    name text NOT NULL,
+    apartment_id uuid REFERENCES apartments(id) ON DELETE CASCADE, -- NULL = tutte le residenze
+    start_date date NOT NULL,
+    end_date date NOT NULL, -- inclusa: ultima notte a cui si applica
+    kind text NOT NULL CHECK (kind IN ('percent','fixed')),
+    value int NOT NULL, -- percent: variazione % (-90…+300); fixed: prezzo a notte in centesimi
+    active boolean NOT NULL DEFAULT true,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (end_date >= start_date),
+    CHECK ((kind = 'percent' AND value BETWEEN -90 AND 300) OR (kind = 'fixed' AND value > 0))
+  )`,
+  `CREATE INDEX IF NOT EXISTS rate_rules_dates ON rate_rules (start_date, end_date) WHERE active`,
 ];
+
+/** Ultimo oggetto creato dallo schema: se manca, lo schema va (ri)applicato. */
+export const SCHEMA_PROBE = "public.rate_rules";

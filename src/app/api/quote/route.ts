@@ -1,4 +1,5 @@
-import { getApartmentBySlug, busyRanges, toPriced } from "@/lib/data/apartments";
+import { getApartmentBySlug, busyRanges } from "@/lib/data/apartments";
+import { pricedApartment } from "@/lib/data/rates";
 import { BookingError, expireStaleHolds, validateStay } from "@/lib/data/bookings";
 import { computeQuote } from "@/lib/pricing";
 import { guardBrowserPost, readJson } from "@/lib/security/guard";
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
   const busy = await busyRanges(apartment.id, checkIn, checkOut);
   if (busy.length > 0) return json({ error: "Le date selezionate non sono disponibili.", code: "unavailable" }, { status: 409 });
 
-  const quote = computeQuote(toPriced(apartment), checkIn, checkOut, guests);
+  const quote = computeQuote(await pricedApartment(apartment), checkIn, checkOut, guests);
   const token = await signQuote({ apt: apartment.slug, ci: checkIn, co: checkOut, g: guests, total: quote.totalCents });
   return json({ quote, token, apartment: { name: apartment.name, slug: apartment.slug } });
 }

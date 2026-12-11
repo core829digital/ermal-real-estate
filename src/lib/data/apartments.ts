@@ -52,15 +52,6 @@ export function mapApartment(r: Row): Apartment {
   };
 }
 
-/** Converte nel formato richiesto dal motore prezzi. */
-export const toPriced = (a: Apartment) => ({
-  base_price_cents: a.basePriceCents,
-  high_season_price_cents: a.highSeasonPriceCents,
-  cleaning_fee_cents: a.cleaningFeeCents,
-  min_nights: a.minNights,
-  guests: a.guests,
-});
-
 export async function listApartments({ includeInactive = false } = {}): Promise<Apartment[]> {
   const db = await getDb();
   const rows = await db.query<Row>(

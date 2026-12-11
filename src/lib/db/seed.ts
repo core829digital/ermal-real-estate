@@ -150,6 +150,70 @@ export async function seed(db: Db): Promise<void> {
     );
   }
 
+  // --- area operativa: check-in/out già avvenuti, pulizie, tariffe ----------
+  // soggiorni conclusi: arrivo alle 16:30 e partenza alle 10:00 (ora di Roma)
+  await db.query(
+    `UPDATE bookings SET checked_in_at = (check_in + time '16:30') AT TIME ZONE 'Europe/Rome',
+                         checked_out_at = (check_out + time '10:00') AT TIME ZONE 'Europe/Rome'
+      WHERE status='confirmed' AND check_out < $1::date`,
+    [today]
+  );
+  // ospiti in casa (arrivati prima di oggi): check-in fatto, partenza oggi ancora da registrare
+  await db.query(
+    `UPDATE bookings SET checked_in_at = (check_in + time '17:00') AT TIME ZONE 'Europe/Rome'
+      WHERE status='confirmed' AND check_in < $1::date AND check_out >= $1::date`,
+    [today]
+  );
+  await db.query(
+    `INSERT INTO booking_events (booking_id, kind, actor, created_at)
+     SELECT id, 'check_in', 'Reception', checked_in_at FROM bookings WHERE checked_in_at IS NOT NULL AND check_out >= $1::date - 30
+     UNION ALL
+     SELECT id, 'check_out', 'Reception', checked_out_at FROM bookings WHERE checked_out_at IS NOT NULL AND check_out >= $1::date - 30`,
+    [today]
+  );
+  // pulizie: chi è partito negli ultimi due giorni e non ha ospiti stanotte è da rifare
+  const hk = await db.query<{ id: string; dirty: boolean }>(
+    `SELECT a.id::text,
+            EXISTS (SELECT 1 FROM bookings b WHERE b.apartment_id=a.id AND b.status='confirmed' AND b.check_out BETWEEN $1::date - 2 AND $1::date - 1)
+            AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.apartment_id=a.id AND b.status='confirmed' AND b.check_in < $1::date AND b.check_out > $1::date) AS dirty
+       FROM apartments a ORDER BY a.sort_order`,
+    [today]
+  );
+  let firstDirty = true;
+  for (const a of hk) {
+    const status = a.dirty ? (firstDirty ? "in_progress" : "dirty") : "inspected";
+    if (a.dirty) firstDirty = false;
+    await db.query(
+      `INSERT INTO housekeeping (apartment_id, status, note, updated_by, updated_at) VALUES ($1,$2,$3,$4, now() - interval '3 hours')
+       ON CONFLICT (apartment_id) DO NOTHING`,
+      [a.id, status, status === "in_progress" ? "Cambio biancheria e lavaggio terrazza" : null, status === "inspected" ? "Governante" : "Squadra pulizie"]
+    );
+  }
+  // tariffe speciali: prossima occorrenza di ogni periodo
+  const year = +today.slice(0, 4);
+  const next = (m1: string, m2: string) => {
+    const wrap = m2 < m1; // periodo a cavallo d'anno
+    let y = year;
+    if (`${y + (wrap ? 1 : 0)}-${m2}` < today) y += 1;
+    return [`${y}-${m1}`, `${y + (wrap ? 1 : 0)}-${m2}`] as const;
+  };
+  const rules: [string, string | null, readonly [string, string], "percent" | "fixed", number][] = [
+    ["Offerta d’autunno", null, next("11-03", "12-12"), "percent", -15],
+    ["Capodanno al Casale", "casale-panorama", next("12-28", "01-02"), "fixed", 95_000],
+    ["Settimana di Ferragosto", null, next("08-10", "08-20"), "percent", 20],
+    ["Vendemmia", null, next("09-15", "10-10"), "percent", 10],
+  ];
+  for (const [name, slug, [start, end], kind, value] of rules) {
+    await db.query(`INSERT INTO rate_rules (name, apartment_id, start_date, end_date, kind, value) VALUES ($1,$2,$3,$4,$5,$6)`, [
+      name,
+      slug ? ids[slug] : null,
+      start,
+      end,
+      kind,
+      value,
+    ]);
+  }
+
   // --- centro notifiche ----------------------------------------------------
   const latest = recent.sort((x, y) => (x.ci < y.ci ? -1 : 1)).slice(0, 4);
   const notes: [string, string, string, string | null, number, boolean][] = [

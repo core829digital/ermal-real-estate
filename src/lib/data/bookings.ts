@@ -39,12 +39,15 @@ type Row = {
   expires_at: unknown;
   seen_by_admin: boolean;
   created_at: unknown;
+  checked_in_at: unknown;
+  checked_out_at: unknown;
+  internal_notes: string | null;
 };
 
 const SELECT = `SELECT b.id::text, b.reference, b.apartment_id::text, a.name AS apartment_name, a.slug AS apartment_slug,
   b.check_in::text, b.check_out::text, b.guests, b.guest_name, b.guest_email, b.guest_phone, b.notes, b.status, b.source,
   b.payment_status, b.nights, b.accommodation_cents, b.cleaning_cents, b.total_cents, b.currency, b.checkout_session_id,
-  b.expires_at, b.seen_by_admin, b.created_at
+  b.expires_at, b.seen_by_admin, b.created_at, b.checked_in_at, b.checked_out_at, b.internal_notes
   FROM bookings b JOIN apartments a ON a.id = b.apartment_id`;
 
 const map = (r: Row): Booking => ({
@@ -72,6 +75,9 @@ const map = (r: Row): Booking => ({
   expiresAt: isoOrNull(r.expires_at),
   seenByAdmin: r.seen_by_admin,
   createdAt: iso(r.created_at),
+  checkedInAt: isoOrNull(r.checked_in_at),
+  checkedOutAt: isoOrNull(r.checked_out_at),
+  internalNotes: r.internal_notes,
 });
 
 /** Regole di business di un soggiorno (verificate lato server). */
@@ -239,7 +245,7 @@ export async function cancelBooking(id: string, { refunded }: { refunded: boolea
 // ---------------------------------------------------------------------------
 // Backoffice
 // ---------------------------------------------------------------------------
-export async function listBookings(f: { status?: string; q?: string; from?: string; to?: string; limit?: number } = {}): Promise<Booking[]> {
+export async function listBookings(f: { status?: string; q?: string; from?: string; to?: string; limit?: number; order?: "checkIn" | "created" } = {}): Promise<Booking[]> {
   const db = await getDb();
   const where: string[] = [];
   const params: unknown[] = [];
@@ -259,9 +265,9 @@ export async function listBookings(f: { status?: string; q?: string; from?: stri
     params.push(f.to);
     where.push(`b.check_in < $${params.length}::date`);
   }
-  params.push(Math.min(f.limit ?? 200, 500));
+  params.push(Math.min(f.limit ?? 200, 10_000));
   const rows = await db.query<Row>(
-    `${SELECT} ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY b.check_in DESC LIMIT $${params.length}`,
+    `${SELECT} ${where.length ? `WHERE ${where.join(" AND ")}` : ""} ORDER BY ${f.order === "created" ? "b.created_at" : "b.check_in"} DESC LIMIT $${params.length}`,
     params
   );
   return rows.map(map);

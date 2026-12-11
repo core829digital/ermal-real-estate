@@ -1,4 +1,5 @@
-import { getApartmentBySlug, toPriced } from "@/lib/data/apartments";
+import { getApartmentBySlug } from "@/lib/data/apartments";
+import { pricedApartment } from "@/lib/data/rates";
 import { BookingError, createPendingBooking, validateStay } from "@/lib/data/bookings";
 import { notify } from "@/lib/data/notifications";
 import { formatDateShort } from "@/lib/dates";
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
   }
 
   // Il prezzo si ricalcola SEMPRE sui dati correnti: se è cambiato, si chiede conferma.
-  const quote = computeQuote(toPriced(apartment), d.checkIn, d.checkOut, d.guests);
+  const quote = computeQuote(await pricedApartment(apartment), d.checkIn, d.checkOut, d.guests);
   if (quote.totalCents !== claims.total) {
     // nuovo token firmato sul prezzo aggiornato: l'ospite conferma e reinvia
     const token = await signQuote({ apt: apartment.slug, ci: d.checkIn, co: d.checkOut, g: d.guests, total: quote.totalCents });

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { HandledToggle } from "@/components/admin/HandledToggle";
-import { Card, PageHeader } from "@/components/admin/ui";
+import { Card, DownloadLink, PageHeader } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth/session";
 import { getDb, iso, isoOrNull } from "@/lib/db/client";
 import { formatDateTime, relativeTime } from "@/lib/dates";
@@ -33,7 +34,17 @@ export default async function MessagesPage({ searchParams }: PageProps<"/admin/m
 
   return (
     <>
-      <PageHeader title="Messaggi" description="Richieste dal modulo contatti e iscritti alla newsletter (double opt-in: conta solo chi ha confermato via email)." />
+      <PageHeader
+        title="Messaggi"
+        description="Richieste dal modulo contatti e iscritti alla newsletter (double opt-in: conta solo chi ha confermato via email)."
+        actions={
+          tab === "newsletter" && confirmed > 0 ? (
+            <DownloadLink href="/admin/export/newsletter">
+              <Download className="size-4" /> Esporta iscritti confermati
+            </DownloadLink>
+          ) : undefined
+        }
+      />
       <nav className="mb-6 flex gap-2" aria-label="Sezioni">
         {tabs.map((t) => (
           <Link

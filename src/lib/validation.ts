@@ -144,6 +144,26 @@ export const manualBookingSchema = z
   })
   .strict();
 
+export const rateRuleSchema = z
+  .object({
+    name: text(60, 2),
+    apartmentId: z.uuid().nullable(),
+    start: isoDate,
+    end: isoDate,
+    kind: z.enum(["percent", "fixed"]),
+    /** percent: variazione in punti percentuali; fixed: euro a notte (convertiti in centesimi dall'azione). */
+    value: z.coerce.number().finite(),
+    active: z.boolean().default(true),
+  })
+  .strict()
+  .refine((r) => r.end >= r.start, { path: ["end"], message: "La fine deve seguire l'inizio" })
+  .refine((r) => (r.kind === "percent" ? Number.isInteger(r.value) && r.value >= -90 && r.value <= 300 && r.value !== 0 : r.value >= 1 && r.value <= 20_000), {
+    path: ["value"],
+    message: "Valore non valido: da −90% a +300% (diverso da 0), oppure da 1 a 20.000 € a notte",
+  });
+
+export const internalNotesSchema = z.string().trim().max(2000, "Massimo 2000 caratteri");
+
 export type BookingRequest = z.infer<typeof bookingRequestSchema>;
 export type ApartmentUpdate = z.infer<typeof apartmentUpdateSchema>;
 

@@ -1,6 +1,6 @@
 import "server-only";
 import { env } from "@/lib/env";
-import { SCHEMA_STATEMENTS } from "./schema";
+import { SCHEMA_PROBE, SCHEMA_STATEMENTS } from "./schema";
 
 /**
  * Accesso al database con un'unica interfaccia SQL parametrizzata.
@@ -43,7 +43,8 @@ async function createPglite(): Promise<Db> {
 
 async function init(): Promise<Db> {
   const db = env.databaseUrl ? await createNeon(env.databaseUrl) : await createPglite();
-  const [probe] = await db.query<{ ready: string | null }>(`SELECT to_regclass('public.admin_sessions')::text AS ready`);
+  // Schema idempotente: si applica al primo avvio e a ogni nuova versione (migrazione additiva).
+  const [probe] = await db.query<{ ready: string | null }>(`SELECT to_regclass($1)::text AS ready`, [SCHEMA_PROBE]);
   if (!probe?.ready) {
     for (const stmt of SCHEMA_STATEMENTS) await db.query(stmt);
   }
@@ -70,7 +71,7 @@ export function getDb(): Promise<Db> {
 export async function resetDemoData(): Promise<void> {
   const db = await getDb();
   await db.query(
-    `TRUNCATE integration_events, email_outbox, newsletter_subscribers, contact_messages, notifications,
+    `TRUNCATE rate_rules, housekeeping, booking_events, integration_events, email_outbox, newsletter_subscribers, contact_messages, notifications,
       security_events, webhook_events, payments, bookings, admin_sessions, admin_users, apartments RESTART IDENTITY CASCADE`
   );
   const { seed } = await import("./seed");

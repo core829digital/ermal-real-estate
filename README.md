@@ -13,7 +13,9 @@ Bozza avanzata realizzata da **CORE829 SRL**: funziona interamente in **modalit�
 |---|---|
 | **Sito pubblico** | Home immersiva (scena 3D Three.js giorno/notte, GSAP + ScrollTrigger, Lenis, Framer Motion), residenze con galleria, calendario disponibilità e prezzi, blog (Journal), contatti, newsletter double opt-in, privacy, tema chiaro/scuro senza flash |
 | **Prenotazioni** | Preventivo calcolato solo dal server e firmato (JWS), blocco temporaneo delle date, pagamento Stripe Checkout (in demo: checkout simulato), conferma via webhook firmato, pagina personale di gestione con annullamento e rimborso |
-| **Backoffice** `/admin` | Dashboard KPI e ricavi, prenotazioni (filtri, ricerca, conferma/rimborso/annullo), planning calendario, prenotazioni manuali e blocchi date, gestione residenze (prezzi, foto, testi, servizi), Notification Center in tempo reale, messaggi, iscritti newsletter, archivio email con anteprima, pannello sicurezza con laboratorio attacchi |
+| **Backoffice** `/admin` · operatività | **Oggi**: arrivi e partenze del giorno con check-in/check-out in un tocco, lista "Da fare" (arrivi con casa non pronta, check-in/out mancanti, pulizie, prenotazioni da visionare, messaggi), striscia dei prossimi 7 giorni; **Arrivi e partenze** su 14 giorni, stampabile come foglio di reception; **Calendario**; **Pulizie** (da pulire → in corso → pulita → pronta, aggiornabile dal telefono; il check-out segna automaticamente la casa da pulire) |
+| **Backoffice** · vendite | **Prenotazioni** con scheda completa (cronologia di ogni evento con autore, note interne mai visibili all'ospite, importi e tassa di soggiorno, azioni); **Ospiti** raggruppati per email con storico, spesa, ritorni e newsletter; **Tariffe e offerte** per periodo (percentuale o prezzo fisso, per tutte o una residenza, anteprima del prezzo, applicate subito ai preventivi e mostrate all'ospite); **Report** annuale (occupazione, ADR, RevPAR, per mese, residenza e canale) |
+| **Backoffice** · gestione | Residenze (prezzi, foto, testi, servizi), messaggi, iscritti newsletter, Notification Center in tempo reale, archivio email con anteprima, pannello sicurezza con laboratorio attacchi, prenotazioni manuali e blocchi date; esportazioni CSV per Excel (prenotazioni, ospiti, newsletter, report) protette da login e da CSV injection |
 | **Integrazione** | Eventi firmati HMAC verso/da `bookings.core829.net` (`X-Core829-Signature`) |
 | **Brand** | Kit completo in `brand/kit` (loghi, simbolo, icone per tutti i dispositivi, social) generato da `brand/tokens.json` |
 
@@ -127,7 +129,7 @@ Tipografia: **Fraunces** (titoli, asse SOFT al massimo) + **Manrope** (testi e i
 
 Marchio: monogramma calligrafico **C + N** (la C di COSTA e la N di NORAMA, la giuntura del nome). Le aste della N disegnano due colline e nella loro valle tramonta un sole Miele. Geometria unica in `scripts/brand/geometry.mjs`; il sito la riceve da `src/components/brand/marks.generated.ts`, scritto da `npm run brand`.
 
-### Direzione creativa: "La soglia"
+### Direzione creativa: "L'orizzonte"
 
 Hero "L'orizzonte": il paesaggio arriva come una fascia panoramica che si traccia dal centro, inquadrata da un mirino e misurata da un righello dei punti cardinali; scorrendo l'orizzonte si apre a tutto schermo (foto viva in WebGL con viraggio dall'ora dorata all'ora blu) e lascia spazio alla ricerca. Ogni pagina si apre dalla linea dell'orizzonte. La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
 

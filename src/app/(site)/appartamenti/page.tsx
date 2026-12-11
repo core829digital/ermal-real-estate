@@ -5,7 +5,8 @@ import { ArrowUpRight, BedDouble, Bath, Maximize, Users } from "lucide-react";
 import { QuickSearch } from "@/components/home/QuickSearch";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { busyRanges, listApartments, toPriced } from "@/lib/data/apartments";
+import { busyRanges, listApartments } from "@/lib/data/apartments";
+import { pricedApartments } from "@/lib/data/rates";
 import { expireStaleHolds } from "@/lib/data/bookings";
 import { diffDays, formatDateShort, isIsoDate, todayInRome } from "@/lib/dates";
 import { computeQuote, formatEuro } from "@/lib/pricing";
@@ -28,13 +29,14 @@ export default async function ApartmentsPage({ searchParams }: PageProps<"/appar
 
   const apartments = await listApartments();
   if (hasDates) await expireStaleHolds();
+  const priced = hasDates ? await pricedApartments(apartments) : null;
   const results = await Promise.all(
     apartments.map(async (a) => {
       const fits = guests ? a.guests >= guests : true;
       if (!hasDates) return { a, fits, available: null as boolean | null, total: null as number | null, minOk: true };
       const busy = await busyRanges(a.id, ci!, co!);
       const minOk = diffDays(ci!, co!) >= a.minNights;
-      const q = computeQuote(toPriced(a), ci!, co!, guests ?? 1);
+      const q = computeQuote(priced!.get(a.id)!, ci!, co!, guests ?? 1);
       return { a, fits, available: busy.length === 0, total: q.totalCents, minOk };
     })
   );

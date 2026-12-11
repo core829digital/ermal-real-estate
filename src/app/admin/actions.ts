@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/session";
-import { getApartmentById, toPriced, updateApartment } from "@/lib/data/apartments";
+import { getApartmentById, updateApartment } from "@/lib/data/apartments";
+import { pricedApartment } from "@/lib/data/rates";
 import { adminCreateBooking, adminUpdateBooking, BookingError, bookingSecrets, getBooking, markSeen, validateStay } from "@/lib/data/bookings";
 import { markAllRead, markRead } from "@/lib/data/notifications";
 import { getDb, resetDemoData } from "@/lib/db/client";
@@ -14,7 +15,9 @@ import { emitIntegrationEvent } from "@/lib/integrations/core829";
 import { onBookingCancelled, onBookingConfirmed } from "@/lib/services/booking-events";
 import { signEventHeader } from "@/lib/security/crypto";
 import { env, isDemo } from "@/lib/env";
-import { apartmentUpdateSchema, fieldErrors, manualBookingSchema } from "@/lib/validation";
+import { apartmentUpdateSchema, fieldErrors, internalNotesSchema, manualBookingSchema, rateRuleSchema } from "@/lib/validation";
+import { logBookingEvent, registerCheckIn, registerCheckOut, setHousekeeping, setInternalNotes, undoStay, type HousekeepingStatus, type StayError } from "@/lib/data/operations";
+import { createRateRule, deleteRateRule, setRateRuleActive } from "@/lib/data/rates";
 
 /**
  * Server Actions del backoffice.
@@ -25,8 +28,16 @@ export type ActionResult = { ok: true; message?: string; data?: unknown } | { ok
 
 const uuid = z.uuid();
 
+const ACTION_LOG: Record<string, [kind: "status" | "payment", detail: string]> = {
+  confirm: ["status", "Confermata manualmente"],
+  cancel: ["status", "Annullata"],
+  refund_cancel: ["status", "Annullata con rimborso"],
+  mark_paid: ["payment", "Segnata come pagata"],
+  mark_unpaid: ["payment", "Segnata come da pagare"],
+};
+
 export async function bookingAction(id: string, action: "confirm" | "cancel" | "mark_paid" | "mark_unpaid" | "seen" | "refund_cancel"): Promise<ActionResult> {
-  await requireAdmin();
+  const admin = await requireAdmin();
   if (!uuid.safeParse(id).success) return { ok: false, error: "ID non valido" };
   const before = await getBooking(id);
   if (!before) return { ok: false, error: "Prenotazione non trovata" };
@@ -47,8 +58,80 @@ export async function bookingAction(id: string, action: "confirm" | "cancel" | "
     if (e instanceof BookingError) return { ok: false, error: e.message };
     throw e;
   }
+  const log = ACTION_LOG[action];
+  if (log) await logBookingEvent(id, log[0], log[1], admin.name);
   revalidatePath("/admin", "layout");
   return { ok: true, message: "Aggiornato" };
+}
+
+// ---------------------------------------------------------------------------
+// Area operativa
+// ---------------------------------------------------------------------------
+const STAY_ERROR: Record<StayError, string> = {
+  not_found: "Prenotazione non trovata",
+  not_confirmed: "Solo le prenotazioni confermate possono fare il check-in",
+  too_early: "Il check-in si registra dal giorno di arrivo",
+  not_checked_in: "Prima va registrato il check-in",
+  already: "Già registrato",
+};
+
+export async function stayAction(id: string, action: "check_in" | "check_out" | "undo_check_in" | "undo_check_out"): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "ID non valido" };
+  if (action === "undo_check_in" || action === "undo_check_out") {
+    await undoStay(id, action === "undo_check_in" ? "check_in" : "check_out", admin.name);
+  } else {
+    const err = action === "check_in" ? await registerCheckIn(id, admin.name) : await registerCheckOut(id, admin.name);
+    if (err) return { ok: false, error: STAY_ERROR[err] };
+  }
+  revalidatePath("/admin", "layout");
+  const msg = { check_in: "Check-in registrato", check_out: "Check-out registrato · residenza da pulire", undo_check_in: "Check-in annullato", undo_check_out: "Check-out annullato" };
+  return { ok: true, message: msg[action] };
+}
+
+export async function saveInternalNotes(id: string, notes: unknown): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "ID non valido" };
+  const parsed = internalNotesSchema.safeParse(notes);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Testo non valido" };
+  const before = await getBooking(id);
+  if (!before) return { ok: false, error: "Prenotazione non trovata" };
+  const next = parsed.data || null;
+  if ((before.internalNotes ?? null) !== next) await setInternalNotes(id, next, admin.name);
+  revalidatePath(`/admin/prenotazioni/${id}`);
+  return { ok: true, message: "Note salvate" };
+}
+
+const HK = ["dirty", "in_progress", "clean", "inspected"] as const;
+export async function housekeepingAction(apartmentId: string, status: HousekeepingStatus, note?: string): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (!uuid.safeParse(apartmentId).success || !HK.includes(status)) return { ok: false, error: "Dati non validi" };
+  const cleanNote = typeof note === "string" ? note.trim().slice(0, 200) || null : null;
+  await setHousekeeping(apartmentId, status, admin.name, cleanNote);
+  revalidatePath("/admin", "layout");
+  return { ok: true };
+}
+
+export async function createRateRuleAction(input: unknown): Promise<ActionResult> {
+  await requireAdmin();
+  const parsed = rateRuleSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Controlla i campi", fields: fieldErrors(parsed.error) };
+  const r = parsed.data;
+  if (r.apartmentId && !(await getApartmentById(r.apartmentId))) return { ok: false, error: "Residenza non trovata" };
+  await createRateRule({ ...r, value: r.kind === "fixed" ? Math.round(r.value * 100) : r.value });
+  revalidatePath("/admin/tariffe");
+  revalidatePath("/appartamenti", "layout");
+  return { ok: true, message: "Tariffa creata: vale da subito per i nuovi preventivi" };
+}
+
+export async function rateRuleAction(id: string, action: "activate" | "deactivate" | "delete"): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "ID non valido" };
+  if (action === "delete") await deleteRateRule(id);
+  else await setRateRuleActive(id, action === "activate");
+  revalidatePath("/admin/tariffe");
+  revalidatePath("/appartamenti", "layout");
+  return { ok: true };
 }
 
 export async function createManualBooking(input: unknown): Promise<ActionResult> {
@@ -73,7 +156,7 @@ export async function createManualBooking(input: unknown): Promise<ActionResult>
       notes: d.notes,
       kind: d.kind,
       paymentStatus: d.paymentStatus,
-      quote: computeQuote(toPriced(apartment), d.checkIn, d.checkOut, d.guests),
+      quote: computeQuote(await pricedApartment(apartment), d.checkIn, d.checkOut, d.guests),
     });
     await emitIntegrationEvent(d.kind === "block" ? "booking.blocked" : "booking.confirmed", booking);
     revalidatePath("/admin", "layout");

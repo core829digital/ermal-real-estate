@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { env } from "@/lib/env";
 import { getDb } from "@/lib/db/client";
-import { getApartmentBySlug, toPriced } from "@/lib/data/apartments";
+import { getApartmentBySlug } from "@/lib/data/apartments";
+import { pricedApartment } from "@/lib/data/rates";
 import { adminCreateBooking, BookingError } from "@/lib/data/bookings";
 import { notify } from "@/lib/data/notifications";
 import { computeQuote } from "@/lib/pricing";
@@ -82,7 +83,7 @@ export async function POST(req: Request) {
       kind: "block",
       source: "core829",
       paymentStatus: "offline",
-      quote: computeQuote(toPriced(apartment), data.checkIn, data.checkOut, Math.min(data.guests, apartment.guests)),
+      quote: computeQuote(await pricedApartment(apartment), data.checkIn, data.checkOut, Math.min(data.guests, apartment.guests)),
     });
     await record("accettato");
     await notify({

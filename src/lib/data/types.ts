@@ -54,6 +54,10 @@ export interface Booking {
   expiresAt: string | null;
   seenByAdmin: boolean;
   createdAt: string;
+  checkedInAt: string | null;
+  checkedOutAt: string | null;
+  /** Note dello staff: mai mostrate all'ospite. */
+  internalNotes: string | null;
 }
 
 export interface Notification {

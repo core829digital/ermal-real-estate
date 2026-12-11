@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Plus, Search, X } from "lucide-react";
+import { ArrowRight, Download, Plus, Search, X } from "lucide-react";
 import { BookingActions } from "@/components/admin/BookingActions";
-import { Card, PageHeader, PaymentBadge, SOURCE_LABEL, StatusBadge } from "@/components/admin/ui";
+import { Card, DownloadLink, PageHeader, PaymentBadge, SOURCE_LABEL, StatusBadge } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth/session";
 import { expireStaleHolds, getBooking, listBookings } from "@/lib/data/bookings";
 import { formatDateShort, formatDateTime, formatDateWeekday } from "@/lib/dates";
@@ -45,9 +45,14 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
         title="Prenotazioni"
         description="Prenotazioni dal sito, manuali, blocchi del proprietario e canali collegati a CORE829."
         actions={
-          <Link href="/admin/prenotazioni/nuova" className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-semibold text-bg">
-            <Plus className="size-4" /> Nuova prenotazione o blocco
-          </Link>
+          <>
+            <DownloadLink href="/admin/export/prenotazioni">
+              <Download className="size-4" /> CSV
+            </DownloadLink>
+            <Link href="/admin/prenotazioni/nuova" className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-semibold text-bg">
+              <Plus className="size-4" /> Nuova prenotazione o blocco
+            </Link>
+          </>
         }
       />
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -122,9 +127,12 @@ export default async function BookingsAdmin({ searchParams }: PageProps<"/admin/
                   <X className="size-4" />
                 </Link>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <StatusBadge status={selected.status} />
                 <PaymentBadge status={selected.paymentStatus} />
+                <Link href={`/admin/prenotazioni/${selected.id}`} className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-full bg-fg px-3 text-xs font-semibold text-bg">
+                  Apri scheda <ArrowRight className="size-3.5" />
+                </Link>
               </div>
               <dl className="mt-5 space-y-2.5 text-sm">
                 {[
