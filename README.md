@@ -129,7 +129,7 @@ Marchio: monogramma calligrafico **C + N** (la C di COSTA e la N di NORAMA, la g
 
 ### Direzione creativa: "La soglia"
 
-Il sito è costruito attorno al tema della soglia: l'hero è una porta ad arco in un muro di calce che si apre sul paesaggio mentre si scorre (foto viva in WebGL con viraggio dall'ora dorata all'ora blu), ogni pagina si apre con una "soglia", le foto stanno in finestre ad arco e la home si chiude con "La porta è aperta". La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
+Hero "L'orizzonte": il paesaggio arriva come una fascia panoramica che si traccia dal centro, inquadrata da un mirino e misurata da un righello dei punti cardinali; scorrendo l'orizzonte si apre a tutto schermo (foto viva in WebGL con viraggio dall'ora dorata all'ora blu) e lascia spazio alla ricerca. Ogni pagina si apre dalla linea dell'orizzonte. La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
 
 I valori RAL in HEX sono approssimazioni per schermo (il RAL è uno standard di vernici): per stampa e insegne usare il riferimento RAL originale.
 

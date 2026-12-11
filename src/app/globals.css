@@ -324,23 +324,28 @@ html.theme-switching *::after {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero "La soglia": una porta ad arco nel muro di calce che si apre   */
-/* sul paesaggio. Geometria in variabili CSS, apertura guidata da GSAP. */
+/* Hero "L'orizzonte": il paesaggio appare come una fascia panoramica  */
+/* (il formato del panorama) che, scorrendo, si apre a tutto schermo.  */
+/* Geometria in variabili CSS, apertura guidata da GSAP (--open).      */
 /* ------------------------------------------------------------------ */
+@property --reveal {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 .hero-stage {
   --open: 0;
   --k: calc(1 - var(--open));
-  --aw: min(60vw, 16.5rem); /* larghezza del vano */
-  --ah: min(44svh, calc(var(--aw) * 1.55)); /* altezza del vano */
-  --ab: 10svh; /* altezza del pavimento */
-  --shift: 21svh; /* a vano chiuso, il cielo e l'orizzonte stanno dentro l'arco */
+  --bw: 90vw; /* larghezza della fascia */
+  --bh: 30svh; /* altezza della fascia */
+  --shift: 4svh; /* a fascia chiusa, l'orizzonte della foto sta al centro della fascia */
   --intro-delay: 1s;
 }
 @media (min-width: 1024px) {
   .hero-stage {
-    --aw: clamp(16rem, 22vw, 23rem);
-    --ah: min(62svh, calc(var(--aw) * 1.62));
-    --shift: 12svh;
+    --bw: min(78vw, 76rem);
+    --bh: min(30svh, 17rem);
+    --shift: 2svh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -348,68 +353,79 @@ html.theme-switching *::after {
     --open: 1;
   }
 }
+/* l'orizzonte si traccia dal centro verso i lati (--reveal), poi si apre in altezza (--open) */
 .hero-window {
   clip-path: inset(
-    calc(var(--k) * (100% - var(--ab) - var(--ah)))
-    calc(var(--k) * (50% - var(--aw) / 2))
-    calc(var(--k) * var(--ab))
-    round calc(var(--k) * var(--aw) / 2) calc(var(--k) * var(--aw) / 2) 0 0
+    calc(var(--k) * (50% - var(--bh) / 2))
+    calc(var(--k) * (50% - var(--bw) / 2 * var(--reveal)))
+    round calc(var(--k) * 0.375rem)
   );
 }
-/* a vano chiuso il paesaggio è inquadrato sul centro dell'arco, non dello schermo */
 .hero-photo,
 .hero-photo-gl {
   translate: 0 calc(var(--k) * var(--shift));
 }
 .hero-photo {
-  transform: scale(calc(1.14 - var(--open) * 0.14));
+  transform: scale(calc(1.1 - var(--open) * 0.1));
 }
-.hero-arch {
+/* posizionamento rispetto alla fascia */
+.hero-above,
+.hero-below,
+.hero-band {
   position: absolute;
   left: 50%;
-  bottom: var(--ab);
-  width: var(--aw);
-  height: var(--ah);
+  width: var(--bw);
   translate: -50% 0;
-  border-radius: 9999px 9999px 0 0;
+}
+.hero-above {
+  bottom: calc(50% + var(--bh) / 2 + 1.1rem);
+}
+.hero-below {
+  top: calc(50% + var(--bh) / 2 + 0.9rem);
+}
+@media (min-width: 1024px) {
+  .hero-below {
+    top: calc(50% + var(--bh) / 2 + 3.4rem); /* sotto il righello */
+  }
+}
+.hero-band {
+  top: calc(50% - var(--bh) / 2);
+  height: var(--bh);
+}
+/* segni d'angolo del mirino panoramico */
+.hero-corner {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-color: var(--line-strong);
+}
+.hero-corner[data-c="tl"] { top: -0.7rem; left: -0.7rem; border-top-width: 1px; border-left-width: 1px; }
+.hero-corner[data-c="tr"] { top: -0.7rem; right: -0.7rem; border-top-width: 1px; border-right-width: 1px; }
+.hero-corner[data-c="bl"] { bottom: -0.7rem; left: -0.7rem; border-bottom-width: 1px; border-left-width: 1px; }
+.hero-corner[data-c="br"] { bottom: -0.7rem; right: -0.7rem; border-bottom-width: 1px; border-right-width: 1px; }
+/* righello dei punti cardinali: una tacca ogni 5°, più lunga ogni 45° */
+.hero-ruler {
+  height: 0.6rem;
+  background:
+    repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px calc(100% / 36)) top / 100% 45% no-repeat,
+    repeating-linear-gradient(to right, var(--fg-subtle) 0 1px, transparent 1px calc(100% / 4)) top / 100% 100% no-repeat;
+  box-shadow: inset -1px 0 0 var(--fg-subtle);
 }
 .hero-glow {
   background: radial-gradient(
-    calc(var(--aw) * 1.9) calc(var(--ah) * 0.95) at 50% calc(100% - var(--ab) - var(--ah) * 0.42),
-    color-mix(in oklab, var(--glow) 42%, transparent),
-    color-mix(in oklab, var(--glow) 10%, transparent) 55%,
-    transparent 78%
+    calc(var(--bw) * 0.62) calc(var(--bh) * 1.7) at 50% 50%,
+    color-mix(in oklab, var(--glow) 34%, transparent),
+    color-mix(in oklab, var(--glow) 8%, transparent) 58%,
+    transparent 80%
   );
 }
 .dark .hero-glow {
   background: radial-gradient(
-    calc(var(--aw) * 2.1) calc(var(--ah) * 1.05) at 50% calc(100% - var(--ab) - var(--ah) * 0.42),
-    color-mix(in oklab, var(--glow) 30%, transparent),
-    color-mix(in oklab, var(--glow) 7%, transparent) 55%,
-    transparent 80%
+    calc(var(--bw) * 0.66) calc(var(--bh) * 1.8) at 50% 50%,
+    color-mix(in oklab, var(--glow) 22%, transparent),
+    color-mix(in oklab, var(--glow) 5%, transparent) 58%,
+    transparent 82%
   );
-}
-.hero-floor {
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--pietra) 70%, var(--bg)), var(--bg));
-}
-.dark .hero-floor {
-  background: linear-gradient(to bottom, #0f1d23, var(--bg));
-}
-.hero-spill {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: var(--ab);
-  width: calc(var(--aw) * 2.6);
-  translate: -50% 0;
-  clip-path: polygon(30.77% 0, 69.23% 0, 100% 100%, 0 100%);
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--glow) 62%, transparent), transparent 92%);
-}
-.hero-reveal {
-  box-shadow:
-    inset 0 0 0 1px rgb(40 25 10 / 0.16),
-    inset 16px 12px 26px -14px rgb(40 25 10 / 0.5),
-    inset -6px 0 14px -10px rgb(40 25 10 / 0.25);
 }
 .hero-intro {
   animation-delay: var(--intro-delay);
@@ -427,20 +443,19 @@ html.theme-switching *::after {
   from { scale: 1.12; }
   to { scale: 1; }
 }
-@keyframes heroDraw {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+@keyframes heroHorizon {
+  from { --reveal: 0; }
+  to { --reveal: 1; }
+}
+@keyframes heroDrawX {
+  from { clip-path: inset(-1rem 50% -1rem 50%); }
+  to { clip-path: inset(-1rem -3rem -1rem -3rem); }
 }
 
 /* ------------------------------------------------------------------ */
-/* Soglia d'ingresso (template delle pagine): un vano ad arco si apre  */
-/* nel muro e rivela la pagina. Solo CSS: funziona anche prima del JS. */
+/* Ingresso delle pagine: dalla linea dell'orizzonte la pagina si apre */
+/* in altezza, verso l'alto e verso il basso. Solo CSS, anche senza JS. */
 /* ------------------------------------------------------------------ */
-@property --door-x {
-  syntax: "<length-percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
 @property --door-y {
   syntax: "<length-percentage>";
   inherits: false;
@@ -454,10 +469,9 @@ html.theme-switching *::after {
   display: grid;
   place-items: center;
   background: var(--bg);
-  --door-x: 0%;
   --door-y: 0%;
-  -webkit-mask-image: radial-gradient(var(--door-x) var(--door-y) at 50% 100%, transparent 98%, #000 100%);
-  mask-image: radial-gradient(var(--door-x) var(--door-y) at 50% 100%, transparent 98%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(50% - var(--door-y)), transparent calc(50% - var(--door-y)), transparent calc(50% + var(--door-y)), #000 calc(50% + var(--door-y)));
+  mask-image: linear-gradient(to bottom, #000 calc(50% - var(--door-y)), transparent calc(50% - var(--door-y)), transparent calc(50% + var(--door-y)), #000 calc(50% + var(--door-y)));
   animation: thresholdOpen 1s 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 .threshold[data-quick] {
@@ -470,8 +484,8 @@ html.theme-switching *::after {
     thresholdMarkOut 0.45s 0.6s ease-in both;
 }
 @keyframes thresholdOpen {
-  from { --door-x: 0%; --door-y: 0%; }
-  to { --door-x: 95%; --door-y: 170%; }
+  from { --door-y: 0%; }
+  to { --door-y: 51%; }
 }
 @keyframes thresholdMarkOut {
   to { opacity: 0; transform: translateY(-12px); }
