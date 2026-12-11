@@ -1,0 +1,40 @@
+Foto: Unsplash (https://unsplash.com/license) — segnaposto per la bozza.
+Sostituire con le foto reali della struttura prima della messa in produzione.
+
+cipresso-camera.jpg  https://images.unsplash.com/photo-1590490360182-c33d57733427
+cipresso-terrazza.jpg  https://images.unsplash.com/photo-1596394516093-501ba68a0ba6
+cipresso-bagno.jpg  https://images.unsplash.com/photo-1552321554-5fefe8c9ef14
+cipresso-vista.jpg  https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb
+uliveto-soggiorno.jpg  https://images.unsplash.com/photo-1615529182904-14819c35db37
+uliveto-camera.jpg  https://images.unsplash.com/photo-1505693416388-ac5ce068fe85
+uliveto-cucina.jpg  https://images.unsplash.com/photo-1565183997392-2f6f122e5912
+uliveto-bagno.jpg  https://images.unsplash.com/photo-1584622650111-993a426fbf0a
+vigna-soggiorno.jpg  https://images.unsplash.com/photo-1618221195710-dd6b41faaea6
+vigna-camera.jpg  https://images.unsplash.com/photo-1560185893-a55cbc8c57e8
+vigna-cucina.jpg  https://images.unsplash.com/photo-1484154218962-a197022b5858
+vigna-bagno.jpg  https://images.unsplash.com/photo-1620626011761-996317b8d101
+fienile-soggiorno.jpg  https://images.unsplash.com/photo-1502672260266-1c1ef2d93688
+fienile-camera.jpg  https://images.unsplash.com/photo-1540518614846-7eded433c457
+fienile-cucina.jpg  https://images.unsplash.com/photo-1556909114-f6e7ad7d3136
+fienile-camera-2.jpg  https://images.unsplash.com/photo-1559599238-308793637427
+casale-piscina-notte.jpg  https://images.unsplash.com/photo-1416331108676-a22ccb276e35
+casale-piscina.jpg  https://images.unsplash.com/photo-1572331165267-854da2b10ccc
+casale-living.jpg  https://images.unsplash.com/photo-1560185007-cde436f6a4d0
+casale-salotto.jpg  https://images.unsplash.com/photo-1631679706909-1844bbd07221
+casale-camera.jpg  https://images.unsplash.com/photo-1582719478250-c89cae4dc85b
+torre-soggiorno.jpg  https://images.unsplash.com/photo-1493809842364-78817add7ffb
+torre-living.jpg  https://images.unsplash.com/photo-1618220179428-22790b461013
+torre-terrazza.jpg  https://images.unsplash.com/photo-1544984243-ec57ea16fe25
+torre-camera.jpg  https://images.unsplash.com/photo-1578683010236-d716f9a3f461
+territorio-campi.jpg  https://images.unsplash.com/photo-1500382017468-9049fed747ef
+territorio-vigneto.jpg  https://images.unsplash.com/photo-1560493676-04071c5f467b
+territorio-papaveri.jpg  https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07
+territorio-firenze.jpg  https://images.unsplash.com/photo-1528114039593-4366cc08227d
+territorio-borgo.jpg  https://images.unsplash.com/photo-1515859005217-8a1f08870f59
+tavola-pasta.jpg  https://images.unsplash.com/photo-1498579150354-977475b7ea0b
+tavola-brindisi.jpg  https://images.unsplash.com/photo-1510812431401-41d2bd2722f3
+tavola-olio.jpg  https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5
+tavola-degustazione.jpg  https://images.unsplash.com/photo-1598306442928-4d90f32c6866
+tavola-fragole.jpg  https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad
+tavola-uva.jpg  https://images.unsplash.com/photo-1474722883778-792e7990302f
+tavola-cena.jpg  https://images.unsplash.com/photo-1414235077428-338989a2e8c0

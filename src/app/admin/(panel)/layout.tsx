@@ -1,0 +1,50 @@
+import { AdminNav } from "@/components/admin/AdminNav";
+import { NotificationBell } from "@/components/admin/NotificationBell";
+import { LogoutButton } from "@/components/admin/LogoutButton";
+import { BrandSymbol } from "@/components/brand/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { requireAdmin } from "@/lib/auth/session";
+import { isDemo } from "@/lib/env";
+import Link from "next/link";
+
+export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
+  const admin = await requireAdmin();
+  return (
+    <div className="min-h-dvh bg-bg-elev lg:grid lg:grid-cols-[16rem_1fr]">
+      <aside className="sticky top-0 z-30 border-b border-line bg-bg lg:h-dvh lg:border-r lg:border-b-0">
+        <div className="flex h-16 items-center justify-between gap-3 px-5 lg:h-20">
+          <Link href="/admin" className="flex items-center gap-2.5">
+            <BrandSymbol className="h-8 w-auto" />
+            <span className="leading-none">
+              <span className="block font-display text-xl tracking-[0.05em]">COSTANORAMA</span>
+              <span className="block text-[0.6rem] font-semibold tracking-[0.24em] text-fg-subtle uppercase">Backoffice</span>
+            </span>
+          </Link>
+          <NotificationBell />
+        </div>
+        <AdminNav />
+        <div className="absolute inset-x-0 bottom-0 hidden border-t border-line p-4 lg:block">
+          <p className="truncate text-sm font-semibold">{admin.name}</p>
+          <p className="truncate text-xs text-fg-subtle">{admin.email}</p>
+          <div className="mt-3 flex items-center gap-2">
+            <ThemeToggle className="size-9" />
+            <LogoutButton />
+          </div>
+        </div>
+      </aside>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-20 hidden h-20 items-center justify-between gap-4 border-b border-line bg-bg-elev/85 px-8 backdrop-blur lg:flex">
+          <div className="flex items-center gap-3 text-sm text-fg-muted">
+            {isDemo && <span className="rounded-full bg-warning/15 px-3 py-1 text-xs font-semibold text-warning">Modalità demo · dati di esempio</span>}
+          </div>
+          <div className="flex items-center gap-3">
+            <Link href="/" target="_blank" className="text-sm font-medium text-fg-muted hover:text-fg">
+              Vedi sito ↗
+            </Link>
+          </div>
+        </header>
+        <main className="px-4 py-8 sm:px-8 lg:py-10">{children}</main>
+      </div>
+    </div>
+  );
+}

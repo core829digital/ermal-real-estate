@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 96" width="76" height="96"><g transform="translate(0 0) scale(1)">
+  <defs><clipPath id="cp-mono-12"><path d="M0 96V38A38 38 0 0 1 76 38V96Z"/></clipPath></defs>
+  <path d="M2.5 96V38A35.5 35.5 0 0 1 73.5 38V96" fill="none" stroke="#10222C" stroke-width="5"/>
+  <g clip-path="url(#cp-mono-12)">
+    <path d="M0 63C18 50 38 48 76 57" fill="none" stroke="#10222C" stroke-width="4"/>
+    <g fill="#10222C">
+      <circle cx="52" cy="30" r="7"/>
+      <path d="M22 42C24.7 50 25.8 62 24.6 78H19.4C18.2 62 19.3 50 22 42Z"/>
+      <path d="M31 53C32.9 59 33.6 66 32.8 76H29.2C28.4 66 29.1 59 31 53Z"/>
+      <path d="M0 80C26 68 52 76 76 72V96H0Z"/>
+    </g>
+  </g>
+</g></svg>
