@@ -76,7 +76,7 @@ export function ResidencesShowcase({ items }: { items: ShowcaseItem[] }) {
             href={`/appartamenti/${a.slug}`}
             className="group relative flex w-[82vw] shrink-0 snap-start flex-col sm:w-[24rem] lg:w-[29rem]"
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.75rem] bg-bg-elev">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-bg-elev">
               <div data-parallax className="absolute inset-[-8%]">
                 <Image
                   src={a.photo.src}

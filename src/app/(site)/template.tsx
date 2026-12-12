@@ -5,8 +5,8 @@ import { BrandSymbol } from "@/components/brand/Logo";
 import { visit } from "@/lib/first-visit";
 
 /**
- * Soglia d'ingresso a ogni pagina: nel muro di calce si apre un vano ad arco
- * che rivela il contenuto. Al primo ingresso compare il simbolo del marchio;
+ * Ingresso di ogni pagina: il velo di calce si apre dalla linea dell'orizzonte,
+ * verso l'alto e verso il basso, e rivela il contenuto. Al primo ingresso compare il simbolo del marchio;
  * nelle navigazioni successive l'apertura è più breve e silenziosa.
  * Solo CSS (vedi `.threshold` in globals.css): parte anche prima del JS,
  * non intercetta click, scompare con "riduci animazioni".

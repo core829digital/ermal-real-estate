@@ -7,7 +7,8 @@ import { DayChapters } from "@/components/home/DayChapters";
 import { Hero } from "@/components/home/Hero";
 import { ParallaxImage } from "@/components/home/Parallax";
 import { ResidencesShowcase } from "@/components/home/ResidencesShowcase";
-import { ArchReveal } from "@/components/motion/ArchReveal";
+import { HorizonReveal } from "@/components/motion/HorizonReveal";
+import { FrameCorners } from "@/components/brand/FrameCorners";
 import { NumberTicker } from "@/components/motion/NumberTicker";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScrollWords } from "@/components/motion/ScrollWords";
@@ -91,12 +92,12 @@ export default async function HomePage() {
       <section aria-labelledby="benvenuto-title" className="container-x relative py-28 sm:py-40">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="relative lg:col-span-5">
-            <ParallaxImage
-              src="/images/tavola-degustazione.jpg"
-              alt="Degustazione di vini e formaggi su un tavolo tra i filari"
-              className="mx-auto aspect-[4/5] max-w-md rounded-t-full rounded-b-[1.75rem] lg:max-w-none"
-              sizes="(min-width:1024px) 38vw, 90vw"
-            />
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <FrameCorners />
+              <HorizonReveal className="aspect-[4/5]">
+                <ParallaxImage src="/images/tavola-degustazione.jpg" alt="Degustazione di vini e formaggi su un tavolo tra i filari" className="size-full" sizes="(min-width:1024px) 38vw, 90vw" />
+              </HorizonReveal>
+            </div>
             <div className="absolute -bottom-8 left-0 hidden w-[38%] sm:block lg:-left-6">
               <ParallaxImage
                 src="/images/tavola-olio.jpg"
@@ -215,17 +216,17 @@ export default async function HomePage() {
       <section id="territorio" aria-labelledby="territorio-title" className="container-x scroll-mt-24 py-28 sm:py-36">
         <div className="grid items-center gap-16 lg:grid-cols-12">
           <div className="relative lg:col-span-6">
-            <ParallaxImage
-              src="/images/territorio-papaveri.jpg"
-              alt="Campo di papaveri sulle colline toscane in primavera"
-              className="mx-auto aspect-[4/5] max-w-lg rounded-t-full rounded-b-[1.75rem]"
-              sizes="(min-width:1024px) 45vw, 90vw"
-            />
-            <div className="absolute right-0 -bottom-10 hidden w-[40%] sm:block lg:-right-4">
+            <div className="relative mx-auto max-w-lg">
+              <FrameCorners />
+              <HorizonReveal className="aspect-[4/5]">
+                <ParallaxImage src="/images/territorio-papaveri.jpg" alt="Campo di papaveri sulle colline toscane in primavera" className="size-full" sizes="(min-width:1024px) 45vw, 90vw" />
+              </HorizonReveal>
+            </div>
+            <div className="absolute right-0 -bottom-10 z-20 hidden w-[46%] sm:block lg:-right-4">
               <ParallaxImage
                 src="/images/territorio-borgo.jpg"
                 alt="Vicolo in pietra di un borgo medievale"
-                className="aspect-[3/4] rounded-t-full rounded-b-[1.25rem] border-[6px] border-bg"
+                className="aspect-[4/3] rounded-[1.25rem] border-[6px] border-bg"
                 speed={18}
                 sizes="20vw"
               />
@@ -292,31 +293,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* La porta è aperta: chiusura che riprende la soglia dell'hero */}
+      {/* Chiusura: la stessa fascia d'orizzonte dell'hero che si apre sull'intera scena */}
       <section aria-labelledby="cta-title" className="container-x pb-28 sm:pb-36">
-        <ArchReveal className="mx-auto aspect-[3/4] max-w-6xl sm:aspect-[16/11] lg:aspect-[16/9]">
-          <div data-arch-media className="absolute inset-0">
-            <Image src="/images/casale-piscina-notte.jpg" alt="Il casale con la piscina illuminata, di sera" fill sizes="(min-width:1152px) 1152px, 100vw" className="object-cover" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-12 text-center text-white sm:pb-16">
-            <BrandSymbol variant="mono" className="h-12 w-auto text-miele" />
-            <h2 id="cta-title" className="display mt-6 text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.92]">
-              La porta è aperta.
-              <br />
-              <em className="text-miele">Ti aspettiamo.</em>
-            </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-white/85">Scegli le date: la luce accesa e il pane in tavola li lasci a noi.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/appartamenti" variant="light" size="lg" arrow>
-                Verifica le date
-              </ButtonLink>
-              <ButtonLink href="/contatti" variant="outline" size="lg" className="text-white">
-                Scrivici
-              </ButtonLink>
+        <div className="relative mx-auto max-w-6xl">
+          <FrameCorners />
+          <HorizonReveal className="aspect-[3/4] sm:aspect-[16/11] lg:aspect-[16/9]" from={36} side={6}>
+            <div data-horizon-media className="absolute inset-0">
+              <Image src="/images/casale-piscina-notte.jpg" alt="Il casale con la piscina illuminata, di sera" fill sizes="(min-width:1152px) 1152px, 100vw" className="object-cover" />
             </div>
-          </div>
-        </ArchReveal>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-12 text-center text-white sm:pb-16">
+              <BrandSymbol variant="mono" className="h-12 w-auto text-miele" />
+              <h2 id="cta-title" className="display mt-6 text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.92]">
+                Il panorama è pronto.
+                <br />
+                <em className="text-miele">Ti aspettiamo.</em>
+              </h2>
+              <p className="mt-5 max-w-md leading-relaxed text-white/85">Scegli le date: la luce accesa e il pane in tavola li lasci a noi.</p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <ButtonLink href="/appartamenti" variant="light" size="lg" arrow>
+                  Verifica le date
+                </ButtonLink>
+                <ButtonLink href="/contatti" variant="outline" size="lg" className="text-white">
+                  Scrivici
+                </ButtonLink>
+              </div>
+            </div>
+          </HorizonReveal>
+        </div>
 
         <div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:mt-20 lg:grid-cols-2 lg:items-center">
           <div>

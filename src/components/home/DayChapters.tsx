@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { FrameCorners } from "@/components/brand/FrameCorners";
 import { Reveal } from "@/components/motion/Reveal";
 import { useResolvedTheme } from "@/components/theme/useTheme";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
@@ -79,12 +80,16 @@ const CHAPTERS: Chapter[] = [
 
 const INK = "#10222c";
 const WARM_WHITE = "#f1e9dc";
-const ARC = "M12 104A92 92 0 0 1 196 104";
+// percorso del sole: scorre sulla linea d'orizzonte da est (alba) a ovest (notte)
+const SUN_PATH = "M14 95H194";
+// tacche del righello: una ogni ora di luce, più lunga ogni tre
+const TICKS = Array.from({ length: 13 }, (_, i) => ({ x: 14 + i * 15, long: i % 3 === 0 }));
 
 /**
  * "Una giornata a Costanorama": su desktop la sezione resta ferma e lo
  * scroll fa scorrere le ore. Cambia la luce (colore di fondo), l'orologio
- * rotola, il sole percorre l'arco e ogni foto sale dentro una finestra ad arco.
+ * rotola, il sole scorre sulla linea d'orizzonte e ogni foto si apre dall'orizzonte
+ * dentro una cornice panoramica (lo stesso linguaggio dell'hero).
  * Su mobile e con "riduci animazioni": capitoli in colonna.
  */
 export function DayChapters() {
@@ -99,7 +104,7 @@ export function DayChapters() {
     const dark = theme === "dark";
     const q = gsap.utils.selector(st);
     const n = CHAPTERS.length;
-    const arc = st.querySelector<SVGPathElement>("[data-arc]");
+    const arc = st.querySelector<SVGPathElement>("[data-sun-path]");
     const sun = st.querySelector<SVGCircleElement>("[data-sun]");
     const arcLen = arc?.getTotalLength() ?? 0;
 
@@ -129,7 +134,7 @@ export function DayChapters() {
         }
         const at = i - 0.45;
         tl.to(st, { backgroundColor: dark ? c.dark : c.light, color: fg, duration: 0.45 }, at);
-        tl.fromTo(q(`[data-photo='${i}']`), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.inOut" }, at);
+        tl.fromTo(q(`[data-photo='${i}']`), { clipPath: "inset(50% 0% 50% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.inOut" }, at);
         tl.fromTo(q(`[data-photo='${i}'] img`), { scale: 1.18 }, { scale: 1, duration: 0.7, ease: "power2.out" }, at);
         tl.to(q(`[data-copy='${i - 1}']`), { yPercent: -40, autoAlpha: 0, duration: 0.22, ease: "power2.in" }, at);
         tl.fromTo(q(`[data-copy='${i}']`), { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.25, ease: "power2.out" }, at + 0.2);
@@ -164,9 +169,12 @@ export function DayChapters() {
                   <span className="invisible block">00:00</span>
                 </span>
                 <svg viewBox="0 0 208 112" className="mb-3 w-28 shrink-0 overflow-visible" aria-hidden>
-                  <path data-arc d={ARC} fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="2 5" strokeLinecap="round" />
-                  <line x1="0" y1="104" x2="208" y2="104" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.5" />
-                  <circle data-sun cx="12" cy="104" r="9" fill="#e8b46a" />
+                  <path data-sun-path d={SUN_PATH} fill="none" stroke="none" />
+                  <line x1="0" y1="104" x2="208" y2="104" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />
+                  {TICKS.map((t) => (
+                    <line key={t.x} x1={t.x} y1="104" x2={t.x} y2={t.long ? 112 : 108} stroke="currentColor" strokeOpacity={t.long ? 0.45 : 0.25} strokeWidth="1" />
+                  ))}
+                  <circle data-sun cx="14" cy="95" r="8" fill="#e8b46a" />
                 </svg>
               </div>
             </div>
@@ -183,12 +191,15 @@ export function DayChapters() {
             </div>
           </div>
           <div className="col-span-6 col-start-7 flex justify-center">
-            <div className="relative aspect-[4/5] h-[min(76svh,46rem)] overflow-hidden rounded-t-full rounded-b-[1.75rem] shadow-lift">
-              {CHAPTERS.map((c, i) => (
-                <div key={c.img} data-photo={i} className="absolute inset-0 overflow-hidden" style={i > 0 ? { clipPath: "inset(100% 0% 0% 0%)" } : undefined}>
-                  <Image src={c.img} alt={c.alt} fill sizes="40vw" className="object-cover" />
-                </div>
-              ))}
+            <div className="relative aspect-[4/5] h-[min(76svh,46rem)]">
+              <FrameCorners tone="current" />
+              <div className="relative size-full overflow-hidden rounded-[1.75rem] shadow-lift">
+                {CHAPTERS.map((c, i) => (
+                  <div key={c.img} data-photo={i} className="absolute inset-0 overflow-hidden" style={i > 0 ? { clipPath: "inset(50% 0% 50% 0%)" } : undefined}>
+                    <Image src={c.img} alt={c.alt} fill sizes="40vw" className="object-cover" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -209,7 +220,7 @@ export function DayChapters() {
             style={{ "--hour": c.light, "--hour-dark": c.dark } as CSSProperties}
           >
             <div className="container-x">
-              <Reveal className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-t-full rounded-b-[1.5rem]">
+              <Reveal className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.5rem]">
                 <Image src={c.img} alt={c.alt} fill sizes="90vw" className="object-cover" />
               </Reveal>
               <p className="mt-8 font-display text-5xl font-light tabular-nums">{c.time}</p>

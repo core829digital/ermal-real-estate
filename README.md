@@ -131,7 +131,7 @@ Marchio: monogramma calligrafico **C + N** (la C di COSTA e la N di NORAMA, la g
 
 ### Direzione creativa: "L'orizzonte"
 
-Hero "L'orizzonte": il paesaggio arriva come una fascia panoramica che si traccia dal centro, inquadrata da un mirino e misurata da un righello dei punti cardinali; scorrendo l'orizzonte si apre a tutto schermo (foto viva in WebGL con viraggio dall'ora dorata all'ora blu) e lascia spazio alla ricerca. Ogni pagina si apre dalla linea dell'orizzonte. La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia.
+Hero "L'orizzonte": il paesaggio arriva come una fascia panoramica che si traccia dal centro, inquadrata da un mirino e misurata da un righello dei punti cardinali; scorrendo l'orizzonte si apre a tutto schermo (foto viva in WebGL con viraggio dall'ora dorata all'ora blu) e lascia spazio alla ricerca. Ogni pagina si apre dalla linea dell'orizzonte. Lo stesso linguaggio torna in tutto il sito, senza archi né finestre: cornici rettangolari con i segni d'angolo del mirino (`FrameCorners`), foto che si aprono da una fascia orizzontale (`HorizonReveal`), il sole che scorre su un righello d'orizzonte. La sezione "Una giornata a Costanorama" racconta le esperienze ora per ora, con la luce che cambia; la chiusura "Il panorama è pronto" riapre la fascia dell'hero sull'intera scena.
 
 I valori RAL in HEX sono approssimazioni per schermo (il RAL è uno standard di vernici): per stampa e insegne usare il riferimento RAL originale.
 

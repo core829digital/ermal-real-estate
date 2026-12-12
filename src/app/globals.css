@@ -456,7 +456,7 @@ html.theme-switching *::after {
 /* Ingresso delle pagine: dalla linea dell'orizzonte la pagina si apre */
 /* in altezza, verso l'alto e verso il basso. Solo CSS, anche senza JS. */
 /* ------------------------------------------------------------------ */
-@property --door-y {
+@property --horizon-y {
   syntax: "<length-percentage>";
   inherits: false;
   initial-value: 0%;
@@ -469,9 +469,9 @@ html.theme-switching *::after {
   display: grid;
   place-items: center;
   background: var(--bg);
-  --door-y: 0%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(50% - var(--door-y)), transparent calc(50% - var(--door-y)), transparent calc(50% + var(--door-y)), #000 calc(50% + var(--door-y)));
-  mask-image: linear-gradient(to bottom, #000 calc(50% - var(--door-y)), transparent calc(50% - var(--door-y)), transparent calc(50% + var(--door-y)), #000 calc(50% + var(--door-y)));
+  --horizon-y: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(50% - var(--horizon-y)), transparent calc(50% - var(--horizon-y)), transparent calc(50% + var(--horizon-y)), #000 calc(50% + var(--horizon-y)));
+  mask-image: linear-gradient(to bottom, #000 calc(50% - var(--horizon-y)), transparent calc(50% - var(--horizon-y)), transparent calc(50% + var(--horizon-y)), #000 calc(50% + var(--horizon-y)));
   animation: thresholdOpen 1s 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 .threshold[data-quick] {
@@ -484,8 +484,8 @@ html.theme-switching *::after {
     thresholdMarkOut 0.45s 0.6s ease-in both;
 }
 @keyframes thresholdOpen {
-  from { --door-y: 0%; }
-  to { --door-y: 51%; }
+  from { --horizon-y: 0%; }
+  to { --horizon-y: 51%; }
 }
 @keyframes thresholdMarkOut {
   to { opacity: 0; transform: translateY(-12px); }
