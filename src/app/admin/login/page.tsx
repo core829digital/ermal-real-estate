@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { BrandSymbol, Wordmark } from "@/components/brand/Logo";
 import { LoginForm } from "@/components/admin/LoginForm";
-import { getAdmin } from "@/lib/auth/session";
+import { getAdmin, safeAdminPath } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Accesso backoffice", robots: { index: false, follow: false } };
 
-export default async function LoginPage() {
-  if (await getAdmin()) redirect("/admin");
+export default async function LoginPage({ searchParams }: PageProps<"/admin/login">) {
+  const next = safeAdminPath((await searchParams).da);
+  if (await getAdmin()) redirect(next);
   return (
     <main className="grid min-h-dvh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-cipresso lg:block">
@@ -47,7 +48,7 @@ export default async function LoginPage() {
               <p className="mt-2 text-xs text-fg-muted">Visibili solo finché ADMIN_PASSWORD non è impostata.</p>
             </div>
           )}
-          <LoginForm defaultEmail={env.admin.isDemo ? env.admin.email : ""} />
+          <LoginForm defaultEmail={env.admin.isDemo ? env.admin.email : ""} next={next} />
         </div>
       </div>
     </main>

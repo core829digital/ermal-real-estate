@@ -1,14 +1,12 @@
 "use client";
 
 import type { TurnstileInstance } from "@marsidev/react-turnstile";
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Field, Input, postJson } from "@/components/forms/fields";
 import { TurnstileField } from "@/components/forms/TurnstileField";
 import { Button } from "@/components/ui/Button";
 
-export function LoginForm({ defaultEmail }: { defaultEmail: string }) {
-  const router = useRouter();
+export function LoginForm({ defaultEmail, next }: { defaultEmail: string; next: string }) {
   const [email, setEmail] = useState(defaultEmail);
   const [password, setPassword] = useState("");
   const [token, setToken] = useState<string | null>(null);
@@ -23,8 +21,9 @@ export function LoginForm({ defaultEmail }: { defaultEmail: string }) {
     setError(null);
     const { ok, data } = await postJson("/api/admin/login", { email, password, turnstileToken: token });
     if (ok) {
-      router.replace("/admin");
-      router.refresh();
+      // navigazione completa: la nuova pagina parte già con il cookie di sessione
+      // e senza nulla in cache del client (next è validato lato server: solo /admin/…)
+      window.location.replace(next);
       return;
     }
     setBusy(false);

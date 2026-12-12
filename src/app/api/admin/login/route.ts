@@ -1,4 +1,4 @@
-import { createSession } from "@/lib/auth/session";
+import { createSession, isSecureRequest } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { hashPassword, randomToken, verifyPassword } from "@/lib/security/crypto";
 import { guardBrowserPost, readJson, requireTurnstile } from "@/lib/security/guard";
@@ -30,13 +30,13 @@ export async function POST(req: Request) {
   }
 
   const db = await getDb();
-  const [user] = await db.query<{ id: string; password_hash: string }>(`SELECT id::text, password_hash FROM admin_users WHERE email = $1`, [parsed.data.email]);
+  const [user] = await db.query<{ id: string; email: string; password_hash: string }>(`SELECT id::text, email, password_hash FROM admin_users WHERE lower(email) = lower($1)`, [parsed.data.email]);
   const valid = await verifyPassword(parsed.data.password, user?.password_hash ?? (await dummyHash()));
   if (!user || !valid) {
     await logSecurityEvent("auth.login.failed", "warning", { ip: g.ip, path: "/api/admin/login", detail: { email: parsed.data.email } });
     return json({ error: "Email o password non validi." }, { status: 401 });
   }
-  await createSession(user.id, g.ip, req.headers.get("user-agent") ?? "");
+  await createSession(user, g.ip, req.headers.get("user-agent") ?? "", isSecureRequest(req));
   await logSecurityEvent("auth.login.success", "info", { ip: g.ip, path: "/api/admin/login", detail: { email: parsed.data.email } });
   return json({ ok: true });
 }

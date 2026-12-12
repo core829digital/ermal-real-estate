@@ -15,8 +15,9 @@ export function proxy(request: NextRequest) {
     const hasSession = request.cookies.has("__Host-cn_admin") || request.cookies.has("cn_admin");
     if (!hasSession) {
       const url = request.nextUrl.clone();
+      const dest = pathname + request.nextUrl.search;
       url.pathname = "/admin/login";
-      url.search = "";
+      url.search = dest !== "/admin" && dest.length <= 200 ? `?da=${encodeURIComponent(dest)}` : "";
       return NextResponse.redirect(url);
     }
   }
